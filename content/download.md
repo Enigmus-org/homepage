@@ -1,7 +1,7 @@
 ---
 title: Enigmus AI - Download
-description: "Download Enigmus for iPhone, iPad, and Mac on the App Store. Private AI powered by Apple's MLX framework—data never leaves the device."
-layout: aurora-download
+description: "Download Enigmus for iPhone, iPad, and Mac on the App Store. Private AI powered by Apple's MLX framework - data never leaves the device."
+layout: download
 heading: Download
 heading_accent: Enigmus
 intro: Enigmus is available on the App Store for iPhone, iPad, and Mac. Built exclusively for Apple platforms, it uses MLX and Apple silicon to run private, on-device AI.
@@ -11,8 +11,8 @@ platforms:
     link: https://apps.apple.com/us/app/enigmus/id6771532268
     rel: "noopener noreferrer"
     requirements:
-      - iOS 18 or later
-      - iPhone 13 or newer / iPad with A15 chip or later
+      - iOS 17 or later
+      - iPhone 13 or newer / iPad with A14 or M1 chip or later
       - Metal GPU support required
   - name: Mac
     store: Mac App Store

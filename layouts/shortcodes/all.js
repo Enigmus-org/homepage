@@ -1,6 +1,9 @@
-import IPadFrame from "@layouts/components/aurora/IPadFrame";
-import IPhoneFrame from "@layouts/components/aurora/IPhoneFrame";
-import MacBookFrame from "@layouts/components/aurora/MacBookFrame";
+import {
+  IPadFrame,
+  IPhoneFrame,
+  MacBookFrame,
+} from "@layouts/components/site/DeviceFrames";
+import WebUISketch from "@layouts/components/site/WebUISketch";
 import Accordion from "./Accordion";
 import Button from "./Button";
 import CodeBlock from "./CodeBlock";
@@ -24,7 +27,8 @@ const shortcodes = {
   RevealEmail,
   MacBookFrame,
   IPhoneFrame,
-  IPadFrame
+  IPadFrame,
+  WebUISketch
 };
 
 export default shortcodes;

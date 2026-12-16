@@ -1,29 +1,12 @@
 import config from "@config/config.json";
-import { ibmPlexMono, sora } from "@lib/fonts";
 import { JsonContext } from "context/state";
 import { ThemeProvider } from "next-themes";
 import Head from "next/head";
-import { useEffect } from "react";
-import TagManager from "react-gtm-module";
-import "@fontsource-variable/inter";
 import "styles/style.scss";
 
 const App = ({ Component, pageProps }) => {
   // default theme setup
   const { default_theme } = config.settings;
-
-  // google tag manager (gtm)
-  const tagManagerArgs = {
-    gtmId: config.params.tag_manager_id,
-  };
-  useEffect(() => {
-    setTimeout(() => {
-      process.env.NODE_ENV === "production" &&
-        config.params.tag_manager_id &&
-        TagManager.initialize(tagManagerArgs);
-    }, 5000);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <JsonContext>
@@ -42,12 +25,6 @@ const App = ({ Component, pageProps }) => {
 
         <link key="manifest" rel="manifest" href="/site.webmanifest"/>
       </Head>
-      <style jsx global>{`
-        :root {
-          --font-sora: ${sora.style.fontFamily};
-          --font-ibm-plex-mono: ${ibmPlexMono.style.fontFamily};
-        }
-      `}</style>
       <ThemeProvider
         attribute="class"
         defaultTheme={default_theme}

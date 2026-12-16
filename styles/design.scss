@@ -1,0 +1,280 @@
+// Semantic tokens for every page wrapped in PageShell. The palette follows
+// the Enigmus WebUI: flat neutral surfaces and hairline borders, with the
+// brand blue kept to a light wash, a hairline, icons and accent text.
+// No gradients, glass or glow.
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --border: rgba(0, 0, 0, 0.09);
+  --text: #121212;
+  --text-muted: #3d3d3d;
+  --text-dim: #5f636b;
+  --text-faint: #858a93;
+  --accent-on-bg: #0d6fd1; // accent text that sits on the page bg
+  --brand-wash: #eef6fd; // flat tint behind the nav and hero
+  --brand-line: rgba(31, 163, 251, 0.28); // hairline that closes the wash
+  --code-inline-bg: rgba(214, 62, 40, 0.08); // inline `code` - orange on a red wash
+  --code-inline-text: #c2410c;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8e8e8;
+  --text-muted: #bdbdbd;
+  --text-dim: #9b9b9b;
+  --text-faint: #707070;
+  --accent-on-bg: #5ec0ff;
+  --brand-wash: #0c141d;
+  --brand-line: rgba(94, 192, 255, 0.22);
+  --code-inline-bg: rgba(255, 96, 72, 0.13);
+  --code-inline-text: #ffa657; // the terminal block's flag orange
+  --shadow-card: none;
+}
+
+// Typography for long-form pages (ArticleLayout, PostSingle); headings take
+// their weight and color from base.scss. :where() keeps these rules at zero
+// specificity so Tailwind utility classes on elements inside the content
+// (e.g. shortcode markup) always win.
+:where(.page-content) {
+  h1 {
+    @apply mt-10 mb-4 text-[30px] tracking-[-0.01em] md:text-[34px];
+  }
+
+  h2 {
+    @apply mt-10 mb-4 text-[24px] tracking-[-0.007em] md:text-[28px];
+  }
+
+  h3 {
+    @apply mt-8 mb-3 text-[19px] tracking-[-0.01em] md:text-[21px];
+  }
+
+  h4 {
+    @apply mt-6 mb-2.5 text-[17px];
+  }
+
+  h5 {
+    @apply mt-5 mb-2 text-[15.5px];
+  }
+
+  h6 {
+    @apply mt-5 mb-2 text-[14px] text-[var(--text-muted)];
+  }
+
+  p {
+    @apply my-4 text-[16px] leading-[1.7] text-[var(--text-muted)];
+  }
+
+  strong {
+    color: var(--text);
+  }
+
+  a {
+    color: var(--accent-on-bg);
+
+    &:hover {
+      @apply underline;
+    }
+  }
+
+  ul,
+  ol {
+    @apply my-4 flex flex-col gap-2 pl-5;
+  }
+
+  ul li {
+    @apply list-disc;
+  }
+
+  ol li {
+    @apply list-decimal;
+  }
+
+  li {
+    @apply text-[15.5px] leading-[1.65] text-[var(--text-muted)];
+
+    &::marker {
+      color: var(--accent-on-bg);
+    }
+  }
+
+  em {
+    @apply italic;
+  }
+
+  // Inline code: orange on a gentle red wash, so it separates from both the
+  // muted grey of body copy and the blue of links. Sized in `em` to stay
+  // proportional in list items and headings. Mono drops the tracking it
+  // would inherit from a heading.
+  code {
+    @apply rounded-md px-[0.3em] py-[0.15em] font-mono text-[0.9em] font-medium tracking-normal;
+    background: var(--code-inline-bg);
+    color: var(--code-inline-text);
+  }
+
+  // Inline code inside a link keeps the link's color.
+  a code {
+    color: inherit;
+  }
+
+  img {
+    @apply my-5 h-auto max-w-full rounded-xl;
+  }
+
+  video,
+  .yt-lite {
+    @apply my-6 overflow-hidden rounded-xl;
+  }
+
+  blockquote {
+    @apply my-6 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] px-5 py-1;
+    border-left: 3px solid theme("colors.brand.DEFAULT");
+  }
+
+  table {
+    @apply my-6 w-full border-collapse text-left;
+  }
+
+  th {
+    @apply border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-faint)];
+  }
+
+  td {
+    @apply border-b border-[var(--border)] px-4 py-3 text-[14.5px] text-[var(--text-muted)];
+  }
+
+  hr {
+    @apply my-10 border-[var(--border)];
+  }
+
+  // FAQ accordions (<details>/<summary> in markdown)
+  details {
+    @apply mb-3.5 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] px-5 py-4;
+    box-shadow: var(--shadow-card);
+
+    summary {
+      @apply cursor-pointer text-[15.5px] font-semibold leading-[1.4] text-[var(--text)];
+
+      &::marker {
+        color: var(--accent-on-bg);
+      }
+    }
+
+    &[open] summary {
+      @apply mb-2;
+    }
+
+    p {
+      @apply text-[14.5px];
+    }
+
+    // FAQ source lines stay small and subtle
+    em {
+      @apply text-[13.5px] text-[var(--text-faint)];
+    }
+  }
+}
+
+// Fenced code blocks as a terminal window (layouts/shortcodes/CodeBlock.jsx).
+// Deliberately dark in both themes - a terminal is dark - and left outside the
+// .page-content layer so prose pages get the same treatment. Token colors
+// follow GitHub Dark; `sh-cmd` / `sh-flag` come from the extra shell pass in
+// lib/utils/rehypeShellTokens.js.
+.terminal-block {
+  --term-border: rgba(240, 246, 252, 0.1);
+
+  @apply my-6 overflow-hidden rounded-xl border border-[var(--term-border)] bg-[#0d1117];
+  box-shadow: var(--shadow-card);
+
+  &__bar {
+    @apply flex items-center gap-2 border-b border-[var(--term-border)] bg-[#161b22] px-3.5 py-2.5;
+  }
+
+  // macOS traffic lights: close, minimize, zoom
+  &__dots {
+    @apply flex items-center gap-[6px];
+
+    span {
+      @apply h-[10px] w-[10px] rounded-full;
+    }
+    span:nth-child(1) { background: #ff5f57; }
+    span:nth-child(2) { background: #febc2e; }
+    span:nth-child(3) { background: #28c840; }
+  }
+
+  &__label {
+    @apply ml-auto font-mono text-[11px] tracking-[0.08em] text-[#6e7681];
+  }
+
+  // Thin scrollbar: the long CLI lines overflow the column.
+  pre {
+    @apply overflow-x-auto px-4 py-3.5 text-[13px] leading-[1.7] text-[#e6edf3];
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    scrollbar-width: thin;
+    tab-size: 2;
+
+    &::-webkit-scrollbar { @apply h-[9px]; }
+    &::-webkit-scrollbar-thumb { @apply rounded-full bg-white/[0.16]; }
+  }
+
+  // The inline-code pill must not apply to code inside the block.
+  code {
+    @apply bg-transparent p-0 text-[1em] font-normal text-inherit;
+  }
+
+  // GitHub Dark tokens, one line per color
+  .hljs-comment { color: #8b949e; }
+  .hljs-keyword, .hljs-built_in, .hljs-tag, .hljs-name, .hljs-selector-tag { color: #ff7b72; }
+  .hljs-string { color: #a5d6ff; }
+  .hljs-number, .hljs-literal, .hljs-variable, .hljs-attr, .hljs-attribute, .hljs-meta { color: #79c0ff; }
+  .hljs-title, .hljs-section { color: #d2a8ff; }
+  .hljs-type, .hljs-params, .sh-flag { color: #ffa657; }
+  .sh-cmd { color: #7ee787; }
+
+  // Compact form for code inside a chat reply (AppWindow): smaller type and
+  // padding, no shadow. Listed after the rules above so it wins the ties.
+  // The light theme swaps the terminal for the user bubble's blue (fill
+  // brand/10, border brand/25, bar at the tag tint, brand/14) with the token
+  // colors of Xcode's Midnight Light theme; the dark theme keeps the terminal.
+  &--compact {
+    @apply my-0 rounded-[10px] shadow-none;
+
+    .terminal-block__bar {
+      @apply px-3 py-1.5;
+    }
+
+    pre {
+      @apply px-3 py-2.5 text-[11.5px] leading-[1.65];
+    }
+
+    html:not(.dark) & {
+      --term-border: rgb(31 163 251 / 0.25);
+      background: rgb(31 163 251 / 0.1);
+
+      // 0.045 over the box's 0.1 adds up to the 0.14 tag tint.
+      .terminal-block__bar { background: rgb(31 163 251 / 0.045); }
+      pre { color: #262734; }
+
+      // Xcode roles: keywords, system names (built-ins, types), project
+      // names, declarations, attributes, numbers. Strings and comments use
+      // Xcode's defaults, as the theme sample shows neither.
+      .hljs-keyword, .hljs-literal, .hljs-tag, .hljs-name, .hljs-selector-tag { color: #604be2; }
+      .hljs-built_in, .hljs-type, .sh-cmd { color: #2962de; }
+      .hljs-title, .hljs-section { color: #367b8c; }
+      .hljs-params, .hljs-variable, .hljs-attr, .hljs-attribute, .sh-flag { color: #285f6c; }
+      .hljs-meta { color: #1105ea; }
+      .hljs-number { color: #b0336a; }
+      .hljs-string { color: #c41a16; }
+      .hljs-comment { color: #5d6c79; }
+    }
+  }
+}
+
+// Active tab pill (layouts/shortcodes/Tabs.jsx toggles this class). Kept at
+// full specificity so it overrides the tab items' utility text color.
+.page-content .active-tab {
+  @apply bg-brand-deep text-white;
+}

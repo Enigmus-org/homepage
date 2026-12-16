@@ -62,7 +62,7 @@ npm run export
 /lib/            # Content parsing utilities
 /public/         # Static assets (favicon, logos, press kit, OG images)
 /public/press/   # Press kit assets, served at /press/*
-/docs/           # Internal reference docs (App Store listing copy, not published)
+/docs/           # Internal reference docs (style guide, App Store listing copy; not published)
 ```
 
 See [CLAUDE.md](CLAUDE.md) for content pipeline internals (`[regular].js` routing, layouts, frontmatter, taxonomy parsing).
@@ -76,13 +76,13 @@ See [CLAUDE.md](CLAUDE.md) for content pipeline internals (`[regular].js` routin
 | `/ai-and-privacy` | `content/ai-and-privacy.md` | Privacy positioning |
 | `/technology` | `content/technology.md` | Technical overview |
 | `/contact` | `content/contact.md` | Contact form (`layout: contact`) |
-| `/privacy-policy` | `content/privacy-policy.md` | Privacy policy — covers both app and site |
-| `/terms-of-usage` | `content/terms-of-usage.md` | Terms of Use — AS-IS disclaimer, AI output caveats, Wyoming jurisdiction, binding arbitration with 30-day opt-out |
+| `/privacy-policy` | `content/privacy-policy.md` | Privacy policy - covers both app and site |
+| `/terms-of-usage` | `content/terms-of-usage.md` | Terms of Use - AS-IS disclaimer, AI output caveats, Wyoming jurisdiction, binding arbitration with 30-day opt-out |
 | `/press-kit` | `content/press-kit.md` | Brand assets and press resources |
 | `/posts/<slug>` | `content/posts/*.md` | Blog posts |
 | `/categories/<cat>` | derived | Category listings |
 
-To add a new regular page: drop a markdown file in `content/` with title/description/layout frontmatter — it routes automatically via `pages/[regular].js`.
+To add a new regular page: drop a markdown file in `content/` with title/description/layout frontmatter - it routes automatically via `pages/[regular].js`.
 
 ## Press Kit
 
@@ -93,24 +93,24 @@ Public-facing brand assets live in `public/press/` and are listed (with previews
 **Adding new assets:**
 1. Drop file in `public/press/` with `{size}-{name}.{ext}`
 2. Add a row in `content/press-kit.md` with a preview and download link
-3. Commit + push → Netlify rebuilds → asset available at `https://enigmus.cc/press/<filename>`
+3. Commit + push -> Netlify rebuilds -> asset available at `https://enigmus.cc/press/<filename>`
 
-Do not commit Photoshop / Illustrator / Sketch source files (`.psd`, `.ai`, `.sketch`) to `public/press/` — those are private working files and should stay in the `enigmus-assets/` working folder.
+Do not commit Photoshop / Illustrator / Sketch source files (`.psd`, `.ai`, `.sketch`) to `public/press/` - those are private working files and should stay in the `enigmus-assets/` working folder.
 
 ## Launch Post Screenshots
 
-App screenshots used in the [Enigmus 1.0 launch post](content/posts/enigmus-1-0-launch.md). Originals are the framed iPhone mockups in `../enigmus-assets/Enigmus-screenshots-iphone/` (1242×2688 PNG); the published versions were converted to webp and resized to 720px wide with `cwebp -q 82 -resize 720 0 <src>.png -o public/images/<name>.webp`.
+App screenshots used in the [Enigmus 1.0 launch post](content/posts/enigmus-1-0-launch.md). Originals are the framed iPhone mockups in `../enigmus-assets/Enigmus-screenshots-iphone/` (1242x2688 PNG); the published versions were converted to webp and resized to 720px wide with `cwebp -q 82 -resize 720 0 <src>.png -o public/images/<name>.webp`.
 
 | Image | Source | Feature shown |
 |---|---|---|
-| [launch-privacy.webp](public/images/launch-privacy.webp) | `ios_1_2.png` | Onboarding — private / local-only / open-weights principles |
+| [launch-privacy.webp](public/images/launch-privacy.webp) | `ios_1_2.png` | Onboarding - private / local-only / open-weights principles |
 | [launch-chat.webp](public/images/launch-chat.webp) | `ios_1_3.png` | Multi-turn chat, streaming, works offline |
 | [launch-models.webp](public/images/launch-models.webp) | `ios_1_4.png` | RAM-aware model installer (Qwen3 from Hugging Face) |
-| [launch-benchmark.webp](public/images/launch-benchmark.webp) | `ios_1_5.png` | Per-model benchmark — load time, memory, tokens/sec |
+| [launch-benchmark.webp](public/images/launch-benchmark.webp) | `ios_1_5.png` | Per-model benchmark - load time, memory, tokens/sec |
 | [launch-math.webp](public/images/launch-math.webp) | `ios_1_6.png` | Markdown, code, and LaTeX math rendering |
 | [launch-dark-mode.webp](public/images/launch-dark-mode.webp) | `ios_1_7.png` | Dark mode / adaptive layout |
 
-The post hero is [launch-hero.webp](public/images/launch-hero.webp) — the white lock mark ([586-lock-mark-white.png](public/press/586-lock-mark-white.png)) centered on a brand-blue (`#4FB9FC`→`#0872E3`) gradient, generated at 1280×640 with:
+The post hero is [launch-hero.webp](public/images/launch-hero.webp) - the white lock mark ([586-lock-mark-white.png](public/press/586-lock-mark-white.png)) centered on a brand-blue (`#4FB9FC`->`#0872E3`) gradient, generated at 1280x640 with:
 
 ```bash
 magick -size 1280x640 -define gradient:angle=135 gradient:'#4FB9FC'-'#0872E3' bg.png
@@ -121,40 +121,52 @@ cwebp -q 88 hero.png -o public/images/launch-hero.webp
 
 The `[single].js` layout forces a 2:1 header, so the hero is landscape and the portrait screenshots are only used inline in the post body.
 
-## Color Guide
+## Design System
 
-### Brand Blues (from logo)
+The site follows the Enigmus WebUI: flat neutral surfaces, hairline borders,
+one text family, and the Enigmus blue used gently. No gradients, glass, glow
+or decorative motion. The full guide (every token, type scale, component and
+rule) is [docs/style-guide.md](docs/style-guide.md); the `/elements` page is
+the live visual reference.
 
-| Color | Hex | RGB |
-|-------|-----|-----|
-| Primary Blue | `#1FA3FB` | rgb(31, 163, 251) |
-| Dark Blue | `#0872E3` | rgb(8, 114, 227) |
+**Principles**
 
-### Text Colors (Apple-style)
+- Borders separate, shadows almost never do. Flat fills only.
+- The brand blue appears as a pale wash behind the nav and homepage hero,
+  hairlines, icons, small dots and accent text - never as a large fill.
+- Primary buttons are solid text-color on page-color (black on light, light
+  grey on dark); secondary buttons are white surfaces with a hairline.
+- SF Pro (system font, Inter fallback) for all text, SF Mono (system font,
+  IBM Plex Mono fallback) for dates, labels and code; the fallbacks are
+  self-hosted.
 
-| Color | Hex | RGB |
-|-------|-----|-----|
-| Black (Primary) | `#1D1D1F` | rgb(29, 29, 31) |
-| Dark Gray | `#424245` | rgb(66, 66, 69) |
-| Gray | `#86868B` | rgb(134, 134, 139) |
-| Light Gray | `#D2D2D7` | rgb(210, 210, 215) |
+**Brand blues** (from the app icon)
 
-### Backgrounds
+| Token | Hex | Use |
+| :-- | :-- | :-- |
+| `brand` | `#1FA3FB` | dots, icons, send button, hairlines (not text on white) |
+| `brand-deep` | `#0D6FD1` | accent text and brand buttons on light |
+| `brand-sky` | `#5EC0FF` | accent text on dark |
 
-| Color | Hex | RGB |
-|-------|-----|-----|
-| White | `#FFFFFF` | rgb(255, 255, 255) |
-| Off-White | `#FBFBFD` | rgb(251, 251, 253) |
-| Light Surface | `#F5F5F7` | rgb(245, 245, 247) |
+**Semantic colors** (CSS variables in `styles/design.scss`, swapped by the `.dark` class)
 
-### Dark Mode
+| Variable | Light | Dark |
+| :-- | :-- | :-- |
+| `--bg` | `#F5F6F8` | `#0B0B0B` |
+| `--surface` | `#FFFFFF` | `#141414` |
+| `--border` | `rgba(0,0,0,.09)` | `rgba(255,255,255,.08)` |
+| `--text` | `#121212` | `#E8E8E8` |
+| `--text-muted` | `#3D3D3D` | `#BDBDBD` |
+| `--text-faint` | `#858A93` | `#707070` |
+| `--brand-wash` | `#EEF6FD` | `#0C141D` |
+| `--brand-line` | `rgba(31,163,251,.28)` | `rgba(94,192,255,.22)` |
 
-| Color | Hex | RGB |
-|-------|-----|-----|
-| Black BG | `#000000` | rgb(0, 0, 0) |
-| Dark Surface | `#1C1C1E` | rgb(28, 28, 30) |
-| Dark Gray BG | `#2C2C2E` | rgb(44, 44, 46) |
-| Light Text | `#F5F5F7` | rgb(245, 245, 247) |
+**Building blocks** (`layouts/components/site/`)
+
+- `DeviceFrames` - minimal iPhone, iPad and Mac frames around real
+  screenshots, sized in `cqw` so any width keeps the proportions
+- `PostList` - the dated post list used on every listing page
+- `Hero`, `AppWindow`, `Features`, `DeviceShowcase` - the homepage
 
 ## License
 

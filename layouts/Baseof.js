@@ -3,7 +3,7 @@ import { plainify } from "@lib/utils/textConverter";
 import Head from "next/head";
 import { useRouter } from "next/router";
 
-// SEO head + main wrapper; page chrome (nav/footer) comes from AuroraBase.
+// SEO head + main wrapper; page chrome (nav/footer) comes from PageShell.
 const Base = ({
   title,
   meta_title,
@@ -30,7 +30,7 @@ const Base = ({
         {/* canonical url */}
         {canonical && <link rel="canonical" href={canonical} itemProp="url" />}
 
-        {/* feed autodiscovery — readers resolve the blog feed from any page,
+        {/* feed autodiscovery - readers resolve the blog feed from any page,
             so pasting enigmus.cc into a reader is enough to subscribe */}
         <link
           rel="alternate"
