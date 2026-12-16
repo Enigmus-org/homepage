@@ -1,5 +1,5 @@
 ---
-title: "A coding agent on the Mac's own model: Pi on the Enigmus LLM Server"
+title: "Pi: a coding agent small enough for a local model"
 date: 2026-12-16T12:00:00Z
 image: /images/pi-coding-agent-cover.webp
 image_alt: "Terminal window running pi -p against the Enigmus LLM Server: the prompt asks to fix a failing test, and the reply from Qwen 3.5 9B names the off-by-one divisor in calc.py and reports that the test now passes"
