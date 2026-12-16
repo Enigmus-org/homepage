@@ -1,11 +1,11 @@
 ---
 title: "A coding agent on the Mac's own model: Pi on the Enigmus LLM Server"
-date: 2026-10-15T12:00:00Z
+date: 2026-12-16T12:00:00Z
 image: /images/pi-coding-agent-cover.webp
 image_alt: "Terminal window running pi -p against the Enigmus LLM Server: the prompt asks to fix a failing test, and the reply from Qwen 3.5 9B names the off-by-one divisor in calc.py and reports that the test now passes"
 categories: ["Pi", "MLX", "benchmarks"]
 featured: false
-draft: true
+draft: false
 ---
 
 Enigmus 1.3 adds an LLM Server: a switch in the app that serves the loaded model over an OpenAI-compatible endpoint, with tool calling on the Qwen 3.5 2B, 4B and 9B. A coding agent needs exactly that: it works through a task by asking the model for a step, running it (reading a file, running a command, editing code) and sending back the result, turn after turn. [Pi](https://pi.dev) is an open-source coding agent for the terminal, with a small core that packages extend.
