@@ -101,4 +101,8 @@ echo '{"mode": "override"}' > ~/.pi/agent/pi-fff.json
 
 ## Getting it
 
-The LLM Server ships in Enigmus 1.3 for Mac on the [Mac App Store](https://apps.apple.com/us/app/enigmus/id6771532268?platform=mac). The Qwen 3.5 models download from the model list in the app. Pi is free and open source at [pi.dev](https://pi.dev).
+The LLM Server ships in Enigmus 1.3 for iPhone, iPad and Mac; the setup above runs Pi and the server on the same Mac. The Qwen 3.5 models download from the model list in the app. Pi is free and open source at [pi.dev](https://pi.dev).
+
+[Enigmus on the App Store, for iPhone and iPad](https://apps.apple.com/us/app/enigmus/id6771532268)
+
+[Enigmus on the Mac App Store](https://apps.apple.com/us/app/enigmus/id6771532268?platform=mac)
