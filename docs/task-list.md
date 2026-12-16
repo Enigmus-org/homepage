@@ -51,7 +51,6 @@ Posts, their covers and their screenshots. Frontmatter, frames and feed rules: C
 | # | Pri | Issue | What's open |
 |---|---|---|---|
 | 6 | someday | **Carry the new app icon to the site** | Trigger: the first release that ships the lined-bubble icon (app #157); 1.4.0 still ships the old one, as the new icon landed after `v1.4.0-submit1`. Replace `public/favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `apple-touch-icon.png`, `web-app-manifest-192x192.png` / `-512x512.png`, `images/enigmus-icon-96.png` and the icon in `images/enigmus-open-graph.png`. Done when the tab, an iOS home-screen bookmark and a shared link's preview show it, light and dark. With #7, closes the enigmus.cc half of app #157. |
-| 7 | someday | **Finish the icon replacement on the press kit** | Trigger: as #6. https://enigmus.cc/press-kit offers the old lock icon. Replace every asset it links in `public/press/` from the app's `AppIcon.appiconset`: the transparent icon at 1024 / 512 / 256 / 128 / 64 / 32 / 16, the opaque `1024-app-icon.png`, and the lock mark (`586-lock-mark-white.png`, `586-lock-mark.svg`). Rewrite `press-kit.md` to match: the icon description ("white lock with chat-bubble keyhole on a blue gradient"), the "Lock mark" section (the new icon's mark, or gone if it has none) and the usage guidelines that name the lock and keyhole. Rename files that say "lock" so an old link can't serve new art under the old name. Done when every image and download on the page shows the new icon. |
 
 ---
 

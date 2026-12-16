@@ -88,7 +88,7 @@ To add a new regular page: drop a markdown file in `content/` with title/descrip
 
 Public-facing brand assets live in `public/press/` and are listed (with previews and download links) on [/press-kit](https://enigmus.cc/press-kit).
 
-**Naming convention:** prefix every file with its source dimension in pixels, e.g. `1024-app-icon.png`, `586-lock-mark.svg`. This keeps the file's size obvious in the URL and in `content/press-kit.md` listings.
+**Naming convention:** prefix every file with its source dimension in pixels, e.g. `1024-app-icon.png`, `586-bubble-mark.svg`. This keeps the file's size obvious in the URL and in `content/press-kit.md` listings.
 
 **Adding new assets:**
 1. Drop file in `public/press/` with `{size}-{name}.{ext}`
@@ -110,11 +110,12 @@ App screenshots used in the [Enigmus 1.0 launch post](content/posts/enigmus-1-0-
 | [launch-math.webp](public/images/launch-math.webp) | `ios_1_6.png` | Markdown, code, and LaTeX math rendering |
 | [launch-dark-mode.webp](public/images/launch-dark-mode.webp) | `ios_1_7.png` | Dark mode / adaptive layout |
 
-The post hero is [launch-hero.webp](public/images/launch-hero.webp) - the white lock mark ([586-lock-mark-white.png](public/press/586-lock-mark-white.png)) centered on a brand-blue (`#4FB9FC`->`#0872E3`) gradient, generated at 1280x640 with:
+The post hero is [launch-hero.webp](public/images/launch-hero.webp) - the 1.0 icon's white lock mark centered on a brand-blue (`#4FB9FC`->`#0872E3`) gradient, generated at 1280x640 with:
 
 ```bash
+git show 340bdbf:public/press/586-lock-mark-white.png > lock-mark.png
 magick -size 1280x640 -define gradient:angle=135 gradient:'#4FB9FC'-'#0872E3' bg.png
-magick public/press/586-lock-mark-white.png -resize 384x384 lock.png
+magick lock-mark.png -resize 384x384 lock.png
 magick bg.png lock.png -gravity center -composite hero.png
 cwebp -q 88 hero.png -o public/images/launch-hero.webp
 ```
