@@ -48,5 +48,6 @@ The SVG version is preferred for any digital use - it stays sharp at any size, a
 Enigmus runs large language models entirely on the device - no accounts, no servers, no telemetry, no network required after the initial model download. Built on Apple's MLX framework, the app uses on-device inference on Apple silicon (iPhone 13+, iPad with M1+, or any Mac with Apple silicon).
 
 - Website: [enigmus.cc](https://enigmus.cc)
+- Download and device requirements: [enigmus.cc/download](/download)
 - Privacy policy: [enigmus.cc/privacy-policy](/privacy-policy)
 - Terms of Use: [enigmus.cc/terms-of-usage](/terms-of-usage)

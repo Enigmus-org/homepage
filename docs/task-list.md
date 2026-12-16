@@ -46,12 +46,6 @@ Posts, their covers and their screenshots. Frontmatter, frames and feed rules: C
 | 5 | next | **Land or close the opencode 2 and Pi posts** | Both sit on unmerged branches: `pi-coding-agent-post` (2026-10-21) and `opencode-v2-post` (2026-10-23, carrying the Pi commits too). Since then `main` gained the 1.3 post they build on, the ASCII-only rule and the font changes. Per post: rebase onto `main`, check against the 1.3 post and the ASCII check, and publish; or close the branch. |
 | 13 | someday | **Post: Qwen3.8-27B on a Mac, pros and cons** | Trigger: app #148 has loaded the row; until then the post would be a card summary. Technical and objective, costs weighed like gains. **Pros** to test: the top Main score (~82.4 average; 90.3 code, 80.6 tools, mostly cards, `model-scores.md`); a 27B dense model on the `qwen3_5` architecture the app already runs; tool calling for agents through the LLM Server. **Cons** to test: Mac only, 32 GB and up (20.4 GB download, 18.09 GiB resident floor, `qwen35-36-catalog.md`); a 0.92 GB vision tower downloaded and never loaded; KV at 64 KiB a token, 2.3 GB at 32K and 8.7 GB at 128K (`kv-cache-reuse.md`), which eats a 32 GB Mac's margin; dense decode against Qwen3.6-35B-A3B, the same 20.4 GB with ~3B active; no MTP head for speculative decoding (app #130). Measure on one named Mac: load, resident memory, prefill and decode tok/s, time to first token at 8K and 32K, thinking on and off (the run #14 shares). One table against Qwen3.6-35B-A3B, Bonsai 2.5 27B and Qwen3.5-122B-A10B; close on who should pick it and who shouldn't. |
 
-## Brand & assets
-
-| # | Pri | Issue | What's open |
-|---|---|---|---|
-| 6 | someday | **Carry the new app icon to the site** | Trigger: the first release that ships the lined-bubble icon (app #157); 1.4.0 still ships the old one, as the new icon landed after `v1.4.0-submit1`. Replace `public/favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `apple-touch-icon.png`, `web-app-manifest-192x192.png` / `-512x512.png`, `images/enigmus-icon-96.png` and the icon in `images/enigmus-open-graph.png`. Done when the tab, an iOS home-screen bookmark and a shared link's preview show it, light and dark. With #7, closes the enigmus.cc half of app #157. |
-
 ---
 
 Last reviewed: 2026-12-16
