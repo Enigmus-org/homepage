@@ -89,7 +89,7 @@ On M1 and newer Macs, Enigmus delivers responsive AI interactions:
 - **M3/M4 Max (128GB+)**: Run the largest models including Qwen3-235B-A22B
 - **M5 with Neural Accelerators**: Optimized matrix operations for fastest inference
 
-### iPhone & iPad (iOS 18+)
+### iPhone & iPad (iOS 17+)
 
 Enigmus brings on-device AI to mobile:
 
@@ -143,10 +143,10 @@ The M5 chips with Neural Accelerators provide the fastest inference thanks to de
 <details>
 <summary><strong>Does Enigmus run on iPhone and iPad?</strong></summary>
 
-Yes. Enigmus supports **iOS 18+** on devices with sufficient hardware:
+Yes. Enigmus supports **iOS 17+** on devices with sufficient hardware:
 
 - **iPhone 13** or newer (A15 chip or later)
-- **iPad** with A15 chip or later
+- **iPad** with A14 or M1 chip or later
 
 A real device is required - iOS Simulators don't support the Metal GPU features MLX requires. For larger models, the "Increased Memory Limit" entitlement must be enabled in device settings.
 
