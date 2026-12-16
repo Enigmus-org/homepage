@@ -31,7 +31,6 @@ Facts about the app stated outside the dated posts. A post records its release a
 | # | Pri | Issue | What's open |
 |---|---|---|---|
 | 3 | blocker | **Keep the privacy policy in step with the app** | (a) 1.4.0 (submitted 2026-12-06, tag `v1.4.0-submit1`) makes two lines wrong the day it goes live, so they change in the deploy that publishes #12: "The server has no password" (1.4.0 adds an optional API key, kept in the Keychain, and a switch that refuses requests from other websites; the key is still no reason to open the server on an untrusted network), and "tint color, font" in the preferences list (both settings are gone). (b) App #111 adds Settings -> "Export diagnostics": say the zip holds MetricKit exit records, no prompt or chat text, and leaves the device only when the user shares it. Bump the effective date with either. Legal copy keeps its "we / our" voice. |
-| 4 | next | **Drop the dormant Google Tag Manager code** | `pages/_app.js` loads `react-gtm-module` whenever `config.params.tag_manager_id` is set. The id is empty, so nothing loads, but one config edit would put a third-party script on a site whose policy says it has none. Remove the code, the config key and the dependency, and the unused `react-mailchimp-subscribe` and `jshint`. |
 
 ## Blog
 
