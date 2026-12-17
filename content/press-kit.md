@@ -34,14 +34,14 @@ The icon's padlock and lined speech bubble on their own (transparent background)
 - **PNG (586x586, transparent, white fill)** - [/press/586-bubble-mark-white.png](/press/586-bubble-mark-white.png)
 - **SVG (vector, viewBox 0 0 586 586, one path and three lines, white fill)** - [/press/586-bubble-mark.svg](/press/586-bubble-mark.svg)
 
-The SVG version is preferred for any digital use - it stays sharp at any size, and the white fill can be re-colored in CSS via `fill`.
+The SVG version is preferred for any digital use - it stays sharp at any size.
 
 ### Usage guidelines
 
 - Don't alter the mark's proportions, stroke weights, or the three lines in the speech bubble.
 - Don't add effects (shadows, glows, gradients) that aren't in the original asset.
 - The white mark is intended for use over a contrasting (dark or colored) background. On light backgrounds, use the full app icon (which has its own blue background built in).
-- Brand colors: the icon's blue gradient is the primary brand color. The mark itself is white in product, but can be tinted to any accent color when used in-app.
+- Brand colors: the icon's blue gradient is the primary brand color. The mark stays white in press use; tinted versions appear only inside the app itself.
 
 ### About Enigmus
 

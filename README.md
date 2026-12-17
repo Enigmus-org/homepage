@@ -106,8 +106,8 @@ Do not commit Photoshop / Illustrator / Sketch source files (`.psd`, `.ai`, `.sk
 | `public/favicon-48x48.png` | 48 | `rel="icon" sizes="48x48"`, search results | app icon |
 | `public/apple-touch-icon.png` | 180 | iOS and iPadOS home screen | app icon, opaque |
 | `public/web-app-manifest-192x192.png` | 192 | `site.webmanifest`, `msapplication-TileImage` | app icon |
-| `public/images/enigmus-icon-96.png` | 96 | header and footer logo, shown at 28 px | app icon |
-| `public/press/enigmus-app-icon-512.png` | 512 | press kit, `site.webmanifest`, feed logo (`logo` in `config/config.json`) | app icon |
+| `public/images/enigmus-icon-96.png` | 96 | header and footer logo, shown at 28 px; RSS channel image (`rss_image` in `config/config.json`, as RSS 2.0 caps it at 144 wide) | app icon |
+| `public/press/enigmus-app-icon-512.png` | 512 | press kit, `site.webmanifest`, JSON Feed icon (`logo` in `config/config.json`) | app icon |
 
 Each file holds a different image. A size that already exists in `public/press/` is linked from there, not copied under a second name, so renaming a press file means updating `config/config.json` and `public/site.webmanifest` as well (`git grep` the name).
 
