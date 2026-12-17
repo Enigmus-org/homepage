@@ -97,6 +97,24 @@ Public-facing brand assets live in `public/press/` and are listed (with previews
 
 Do not commit Photoshop / Illustrator / Sketch source files (`.psd`, `.ai`, `.sketch`) to `public/press/` - those are private working files and should stay in the `enigmus-assets/` working folder.
 
+## Site Icons
+
+| File | Size | Used by | Drawn from |
+|---|---|---|---|
+| `public/favicon.svg` | vector | browser tabs and bookmarks (`rel="icon"`) | flat redraw, see below |
+| `public/favicon.ico` | 16, 32, 48, 64, 128, 256 | `/favicon.ico`, browsers that skip the SVG | 32 px frame rendered from `favicon.svg`; the others are the app icon (the press PNGs and `favicon-48x48.png`) |
+| `public/favicon-48x48.png` | 48 | `rel="icon" sizes="48x48"`, search results | app icon |
+| `public/apple-touch-icon.png` | 180 | iOS and iPadOS home screen | app icon, opaque |
+| `public/web-app-manifest-192x192.png` | 192 | `site.webmanifest`, `msapplication-TileImage` | app icon |
+| `public/images/enigmus-icon-96.png` | 96 | header and footer logo, shown at 28 px | app icon |
+| `public/press/enigmus-app-icon-512.png` | 512 | press kit, `site.webmanifest`, feed logo (`logo` in `config/config.json`) | app icon |
+
+Each file holds a different image. A size that already exists in `public/press/` is linked from there, not copied under a second name, so renaming a press file means updating `config/config.json` and `public/site.webmanifest` as well (`git grep` the name).
+
+**`favicon.svg` is a flat redraw, not the app icon.** It is a rounded square with a vertical gradient sampled from `press/enigmus-app-icon-1024.png` and the white mark from `press/586-bubble-mark.svg`; the app icon's highlights, shading and depth are left out. That holds up in a tab or bookmark, 16 to 64 px, but looks flat beside the real icon at larger sizes. Wherever the icon is shown large or stands for the app (press kit, social card, home screen, manifest, feed), use the PNGs cut from the app's `AppIcon` art.
+
+Its three lines sit on the 32 px grid (y 512, 576 and 640, 32 high, in the 1024 viewBox) with wider gaps than in the app icon, so they stay apart in a Retina tab; at 16 px no layout keeps them apart. After editing the SVG, render the ICO's 32 px frame again in a browser, since ImageMagick's built-in SVG renderer drops the gradient.
+
 ## Launch Post Screenshots
 
 App screenshots used in the [Enigmus 1.0 launch post](content/posts/enigmus-1-0-launch.md). Originals are the framed iPhone mockups in `../enigmus-assets/Enigmus-screenshots-iphone/` (1242x2688 PNG); the published versions were converted to webp and resized to 720px wide with `cwebp -q 82 -resize 720 0 <src>.png -o public/images/<name>.webp`.

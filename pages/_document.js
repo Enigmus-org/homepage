@@ -1,15 +1,11 @@
 import TwSizeIndicator from "@components/TwSizeIndicator";
-import config from "@config/config.json";
 import { Head, Html, Main, NextScript } from "next/document";
 
 const Document = () => {
-  // destructuring items from config object
-  const { favicon } = config.site;
   return (
     <Html lang="en">
       <Head>
         {/* favicon */}
-        <link rel="shortcut icon" href={favicon} />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
