@@ -104,7 +104,7 @@ Do not commit Photoshop / Illustrator / Sketch source files (`.psd`, `.ai`, `.sk
 | `public/favicon.svg` | vector | browser tabs and bookmarks (`rel="icon"`) | flat redraw, see below |
 | `public/favicon.ico` | 16, 32, 48, 64, 128, 256 | `/favicon.ico`, browsers that skip the SVG | 32 px frame rendered from `favicon.svg`; the others are the app icon (the press PNGs and `favicon-48x48.png`) |
 | `public/favicon-48x48.png` | 48 | `rel="icon" sizes="48x48"`, search results | app icon |
-| `public/apple-touch-icon.png` | 180 | iOS and iPadOS home screen | app icon, opaque |
+| `public/apple-touch-icon.png` | 180 | iOS and iPadOS home screen | app icon, opaque and full-bleed, see below |
 | `public/web-app-manifest-192x192.png` | 192 | `site.webmanifest`, `msapplication-TileImage` | app icon |
 | `public/images/enigmus-icon-96.png` | 96 | header and footer logo, shown at 28 px; RSS channel image (`rss_image` in `config/config.json`, as RSS 2.0 caps it at 144 wide) | app icon |
 | `public/press/enigmus-app-icon-512.png` | 512 | press kit, `site.webmanifest`, JSON Feed icon (`logo` in `config/config.json`) | app icon |
@@ -114,6 +114,18 @@ Each file holds a different image. A size that already exists in `public/press/`
 **`favicon.svg` is a flat redraw, not the app icon.** It is a rounded square with a vertical gradient sampled from `press/enigmus-app-icon-1024.png` and the white mark from `press/586-bubble-mark.svg`; the app icon's highlights, shading and depth are left out. That holds up in a tab or bookmark, 16 to 64 px, but looks flat beside the real icon at larger sizes. Wherever the icon is shown large or stands for the app (press kit, social card, home screen, manifest, feed), use the PNGs cut from the app's `AppIcon` art.
 
 Its three lines sit on the 32 px grid (y 512, 576 and 640, 32 high, in the 1024 viewBox) with wider gaps than in the app icon, so they stay apart in a Retina tab; at 16 px no layout keeps them apart. After editing the SVG, render the ICO's 32 px frame again in a browser, since ImageMagick's built-in SVG renderer drops the gradient.
+
+**`apple-touch-icon.png` is a full-bleed square.** iOS rounds the whole 180x180 image itself, so anything outside the icon's own rounded square (the AppIcon art's off-white canvas, its shadow) shows as a pale rim on the home screen. It is made from the transparent 1024 icon: crop the shape (1024x1016, flush with the top), fill the transparent corners by extending the edge colors outward (layers of the icon downscaled with alpha weighting and scaled back up, coarsest first), then stretch to 180x180:
+
+```bash
+magick public/press/enigmus-app-icon-1024.png -crop 1024x1016+0+0 +repage -write mpr:icon +delete \
+  mpr:icon -resize '1x1!' -alpha off -scale '1024x1016!' \
+  \( mpr:icon -resize '4x4!' -resize '1024x1016!' \) -composite \
+  \( mpr:icon -resize '16x16!' -resize '1024x1016!' \) -composite \
+  \( mpr:icon -resize '64x64!' -resize '1024x1016!' \) -composite \
+  \( mpr:icon -resize '256x256!' -resize '1024x1016!' \) -composite \
+  mpr:icon -composite -resize '180x180!' -alpha off -strip PNG24:public/apple-touch-icon.png
+```
 
 ## Launch Post Screenshots
 
