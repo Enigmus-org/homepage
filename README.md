@@ -75,6 +75,7 @@ See [CLAUDE.md](CLAUDE.md) for content pipeline internals (`[regular].js` routin
 | `/download` | `content/download.md` | Download / availability |
 | `/ai-and-privacy` | `content/ai-and-privacy.md` | Privacy positioning |
 | `/technology` | `content/technology.md` | Technical overview |
+| `/llm-server` | `content/llm-server.md` | LLM Server for iOS and macOS |
 | `/contact` | `content/contact.md` | Contact form (`layout: contact`) |
 | `/privacy-policy` | `content/privacy-policy.md` | Privacy policy - covers both app and site |
 | `/terms-of-usage` | `content/terms-of-usage.md` | Terms of Use - AS-IS disclaimer, AI output caveats, Wyoming jurisdiction, binding arbitration with 30-day opt-out |

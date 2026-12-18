@@ -17,6 +17,10 @@
       "url": "/technology"
     },
     {
+      "name": "LLM Server",
+      "url": "/llm-server"
+    },
+    {
       "name": "Blog",
       "url": "/posts"
     },
@@ -48,6 +52,10 @@
     {
       "name": "Technology",
       "url": "/technology"
+    },
+    {
+      "name": "LLM Server",
+      "url": "/llm-server"
     },
     {
       "name": "Blog and RSS",

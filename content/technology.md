@@ -65,7 +65,7 @@ Both use mixture-of-experts (MoE) architecture with 4-bit quantization, deliveri
 
 Superseded models stay installable from the Legacy list: Qwen3 0.6B (0.35GB), Qwen3.5 0.8B (0.65GB), Qwen3.6 27B (16.1GB), and Gemma 4 E2B (2.7GB text-only, or 4.4GB), E4B (6.6GB), 12B (8.9GB), and 31B (22.4GB).
 
-The Coding list holds Qwen3.5 9B, Bonsai 2.5 27B, Qwen3.8 27B, Qwen3.6 35B-A3B, and Qwen3.5 122B-A10B. With the [LLM Server](/posts/enigmus-1-3-llm-server) on, an external coding agent uses the loaded model through an OpenAI-compatible `/v1` endpoint. Agents send long prompts full of code, so coding takes more compute and memory than chat.
+The Coding list holds Qwen3.5 9B, Bonsai 2.5 27B, Qwen3.8 27B, Qwen3.6 35B-A3B, and Qwen3.5 122B-A10B. With the [LLM Server](/llm-server) on, an external coding agent uses the loaded model through an OpenAI-compatible `/v1` endpoint. Agents send long prompts full of code, so coding takes more compute and memory than chat.
 
 ## Models by Device Memory
 
