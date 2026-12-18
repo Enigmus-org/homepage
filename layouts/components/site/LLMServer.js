@@ -1,4 +1,5 @@
 import CodeBlock from "@layouts/shortcodes/CodeBlock";
+import Link from "next/link";
 import { MacBookFrame } from "./DeviceFrames";
 import Icon from "./Icon";
 
@@ -186,7 +187,14 @@ const LLMServer = () => (
         Network Access opens it to the local network, and the server has no
         password, so that is for trusted networks only. On iPhone and iPad,
         locking the screen or switching apps pauses it; on the Mac it keeps
-        serving in the background.
+        serving in the background. More on the{" "}
+        <Link
+          href="/llm-server"
+          className="text-[var(--accent-on-bg)] hover:underline"
+        >
+          LLM Server page
+        </Link>
+        .
       </p>
     </figure>
 
