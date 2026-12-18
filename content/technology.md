@@ -1,6 +1,6 @@
 ---
 title: Technology for Private AI on Apple Devices
-description: "Enigmus runs private, on-device AI on Mac, iPhone, and iPad with Apple's MLX framework. Inference uses Apple Silicon's unified memory and Metal GPU acceleration, and data never leaves the device."
+description: "Enigmus runs private, on-device AI on Mac, iPhone, and iPad with Apple's MLX framework. Inference uses Apple silicon's unified memory and Metal GPU acceleration, and data never leaves the device."
 heading: Private AI, Powered by
 heading_accent: Apple Silicon
 intro: Enigmus is built for Apple platforms only and runs language models on Mac, iPhone, and iPad with MLX, Apple's machine learning framework. Everything runs on the device, so data never leaves the hardware.
@@ -8,11 +8,11 @@ intro: Enigmus is built for Apple platforms only and runs language models on Mac
 
 ## Why Apple Silicon?
 
-LLM inference is memory-bound: generating each token streams the model's weights through the processor, so memory capacity and bandwidth matter more than raw compute. Apple Silicon suits this workload because of its **unified memory architecture** - CPU, GPU, and Neural Engine share one high-bandwidth memory pool, so tensors never cross a PCIe bus and there is no separate VRAM ceiling. The memory that holds the OS and apps also holds the model, so a Mac, iPhone, or iPad runs language models without a dedicated GPU.
+LLM inference is memory-bound: generating each token streams the model's weights through the processor, so memory capacity and bandwidth matter more than raw compute. Apple silicon suits this workload because of its **unified memory architecture** - CPU, GPU, and Neural Engine share one high-bandwidth memory pool, so tensors never cross a PCIe bus and there is no separate VRAM ceiling. The memory that holds the OS and apps also holds the model, so a Mac, iPhone, or iPad runs language models without a dedicated GPU.
 
 ## MLX: Apple's ML Framework
 
-MLX is Apple's open-source array framework for machine learning, built for Apple Silicon. It pairs a NumPy-like API with **lazy evaluation** - computation graphs run only when results are needed - and dispatches work to Metal kernels tuned for Apple GPUs. At WWDC 2025, Apple featured MLX in dedicated sessions on running LLMs on Apple Silicon.
+MLX is Apple's open-source array framework for machine learning, built for Apple silicon. It pairs a NumPy-like API with **lazy evaluation** - computation graphs run only when results are needed - and dispatches work to Metal kernels tuned for Apple GPUs. At WWDC 2025, Apple featured MLX in dedicated sessions on running LLMs on Apple silicon.
 
 - **Unified Memory**: Arrays live in shared memory, so operations run on the CPU or GPU without copying data
 - **Metal Kernels**: Tuned kernels for the operations that dominate transformer inference - attention, matrix multiplication, and quantized arithmetic
@@ -58,7 +58,7 @@ OpenAI's first open-weight models since GPT-2, released August 2025:
 - **gpt-oss-20b**: 21B parameters, runs within 16GB memory - ideal for M1/M2/M3 Macs
 - **gpt-oss-120b**: 117B parameters for high-memory configurations
 
-Both use mixture-of-experts (MoE) architecture with 4-bit quantization, delivering excellent performance on Apple Silicon.
+Both use mixture-of-experts (MoE) architecture with 4-bit quantization, delivering excellent performance on Apple silicon.
 */}
 
 ### Legacy and Coding Lists
@@ -69,7 +69,7 @@ The Coding list holds Qwen3.5 9B, Bonsai 2.5 27B, Qwen3.8 27B, Qwen3.6 35B-A3B, 
 
 ## Models by Device Memory
 
-Enigmus runs on any Apple Silicon Mac with macOS 14 Sonoma or later, and on iPhone 13 or newer and iPads with an A14 or M1 chip or later, on iOS 17.5 or later.
+Enigmus runs on any Apple silicon Mac with macOS 14 Sonoma or later, and on iPhone 13 or newer and iPads with an A14 or M1 chip or later, on iOS 17.5 or later.
 
 The binding constraint is unified memory: the weights plus the KV cache must fit alongside the OS and other apps, and token throughput then scales with memory bandwidth. Enigmus declares Apple's Increased Memory Limit entitlement, which raises the per-app memory cap on devices that support it. The same limits apply on Mac, iPhone, and iPad:
 
@@ -92,7 +92,7 @@ Enigmus goes online only for a model download the user starts, or, when the user
 Unlike cloud AI services, Enigmus processes everything locally. For a question, an email draft, or a document:
 
 1. The prompt is tokenized in the app's own memory
-2. The model runs on Apple Silicon via Metal, with no server round-trip
+2. The model runs on Apple silicon via Metal, with no server round-trip
 3. Tokens are generated and decoded locally, straight into the interface
 4. Nothing is uploaded - there is no server endpoint to receive it
 
@@ -105,7 +105,7 @@ Privacy is a property of the architecture: data stays on the device. The [AI and
 <details>
 <summary><strong>What is MLX and why does Enigmus use it?</strong></summary>
 
-MLX is Apple's open-source machine learning framework for Apple Silicon. Arrays live in **unified memory**, so the CPU and GPU work on the same data without copies, which suits large language models on Mac, iPhone, and iPad. Enigmus uses it through the mlx-swift bindings.
+MLX is Apple's open-source machine learning framework for Apple silicon. Arrays live in **unified memory**, so the CPU and GPU work on the same data without copies, which suits large language models on Mac, iPhone, and iPad. Enigmus uses it through the mlx-swift bindings.
 
 *Sources: [Apple MLX Open Source](https://opensource.apple.com/projects/mlx/), [GitHub - ml-explore/mlx](https://github.com/ml-explore/mlx), [WWDC 2025 MLX Session](https://developer.apple.com/videos/play/wwdc2025/298/)*
 
@@ -114,7 +114,7 @@ MLX is Apple's open-source machine learning framework for Apple Silicon. Arrays 
 <details>
 <summary><strong>What hardware does Enigmus need?</strong></summary>
 
-- **Mac**: Any Mac with Apple Silicon (M1 or newer) on macOS 14 Sonoma or later
+- **Mac**: Any Mac with Apple silicon (M1 or newer) on macOS 14 Sonoma or later
 - **iPhone**: iPhone 13 or newer, on iOS 17.5 or later
 - **iPad**: A14 or later, or M1 or later, on iPadOS 17.5 or later
 

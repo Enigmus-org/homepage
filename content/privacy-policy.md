@@ -39,7 +39,7 @@ The website is a static informational site. It does not use cookies, analytics, 
 
 ### Children
 
-Enigmus is not directed at children under 13 and we do not knowingly collect any information from anyone. Because the app runs entirely on-device with no accounts, no data is transmitted to us regardless of the user's age.
+Enigmus is not directed at children under 13, and we do not knowingly collect any information from anyone. Because the app runs entirely on-device with no accounts, no data is transmitted to us regardless of the user's age.
 
 ### Third Parties
 
