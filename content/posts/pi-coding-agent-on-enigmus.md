@@ -8,7 +8,7 @@ featured: false
 draft: false
 ---
 
-Enigmus 1.3 adds an LLM Server: a switch in the app that serves the loaded model over an OpenAI-compatible endpoint, with tool calling on the Qwen 3.5 2B, 4B and 9B. A coding agent needs exactly that: it works through a task by asking the model for a step, running it (reading a file, running a command, editing code) and sending back the result, turn after turn. [Pi](https://pi.dev) is an open-source coding agent for the terminal, with a small core that packages extend.
+Enigmus 1.3 adds an LLM Server: a switch in the app that serves the loaded model over an OpenAI-compatible endpoint, with tool calling on the Qwen 3.5 2B, 4B and 9B models. A coding agent needs exactly that: it works through a task by asking the model for a step, carrying it out (reading a file, running a command, editing code) and sending back the result, turn after turn. [Pi](https://pi.dev) is an open-source coding agent for the terminal, with a small core that packages extend.
 
 On a local model, every token in that loop costs time. On a 16 GB M1 Pro, Qwen 3.5 9B reads its prompt at about 160 tokens per second. The agent resends the whole conversation on every turn, instructions and tool definitions included, and Enigmus reads it from the start each time. The 9B needs 10.3 s to read Pi's first request and 46.2 s for [opencode](https://opencode.ai)'s. This post covers why Pi fits a local model, how to set it up so the model calls stay on the Mac, and a Pi package for search that earns back the tokens it adds.
 
