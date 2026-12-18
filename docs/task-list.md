@@ -4,16 +4,7 @@ All open work on enigmus.cc (pages, blog, assets, build), grouped by topic. **Cu
 
 **Pri** is the only priority signal: `blocker` = must land before the next deploy of enigmus.cc | `next` = the active working set | `someday` = real, but waiting on a trigger.
 
-Issue numbers are stable identifiers cited from docs and never reused, so they don't run in order. App issues are cited as "app #N" and live in `enigmus-app/docs/task-list.md`; app docs named below are in `enigmus-app/docs/`. The site is a static Next.js export to GitHub Pages (`npm run export`); the App Store record is the source of truth for anything the site says about the app. Listing copy: [app-store-listing.md](app-store-listing.md). Style: [style-guide.md](style-guide.md).
-
-## Pages
-
-Facts about the app stated outside the dated posts. A post records its release and stays as written; a page has to match the app as it ships.
-
-| # | Pri | Issue | What's open |
-|---|---|---|---|
-| 10 | next | **Replace the Technology page with "LLM Server for iOS and macOS"** | `/technology` (`content/technology.md`, linked from the header and footer menus in `config/menu.json`) gives way to a page on the LLM Server, iOS first: an iPhone or iPad serving a model is what no other app shows, so it leads and the Mac follows. Two jobs from one switch: (1) an OpenAI-compatible API at `/v1` (chat completions, streaming, tools on a tool-calling row), with a short `curl` or `openai` example and the clients known to work (openai Python SDK, opencode, Pi); (2) the web chat at `/`, running on the device's model, its chats kept in the browser. Both on two reaches: localhost for other apps on the device, and the local network behind Allow Network Access. State iOS's limits plainly: foreground only, the Local Network permission prompt, and a refusal (`out_of_memory`) rather than a kill when a request doesn't fit in memory. Sources: `chat-server.md`, `server-web-ui.md`, the 1.3 post; reuse the homepage's `LLMServer` and `WebUISketch` or real captures. Open: the URL (`/llm-server`); a redirect stub at `/technology` (meta refresh plus canonical, since GitHub Pages has no server redirects); the link in `ai-and-privacy.md`; whether the old page's MLX and privacy text moves to `ai-and-privacy.md` or goes. |
-| 1 | next | **Bring the Technology page's models up to the catalog** | `content/technology.md` lists the Qwen3 family (0.6B to 235B-A22B, Qwen3-Next-80B) and Gemma 4 E2B / E4B, with sizes and per-RAM picks built on them; the app ships Qwen3.5 / 3.6 / 3.8, Bonsai 2 and 2.5 and Gemma 4 OptiQ, with Bonsai 2 2B bundled. Rewrite the model sections, the tier list and the size FAQ from `qwen35-36-catalog.md` and `bundled-model.md`, with measured resident sizes where they exist; name sizes, not every row, so the page ages slower. Drop this row if #10 lands first. |
+Issue numbers are stable identifiers cited from docs and never reused, so they don't run in order. App issues are cited as "app #N" and live in `enigmus-app/docs/task-list.md`; app docs named below are in `enigmus-app/docs/`. The site is a static Next.js export to GitHub Pages (`npm run export`); the App Store record is the source of truth for anything the site says about the app. A post records its release and stays as written; a page has to match the app as it ships. Listing copy: [app-store-listing.md](app-store-listing.md). Style: [style-guide.md](style-guide.md).
 
 ## Homepage
 
