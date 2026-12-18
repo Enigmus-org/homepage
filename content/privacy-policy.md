@@ -12,7 +12,7 @@ The short version: **Enigmus runs entirely on your device. We do not collect, tr
 
 ### The Enigmus App
 
-**On-device processing.** All chat inference runs locally on your iPhone, iPad, or Mac using Apple's MLX framework. Your prompts, the model's responses, and your conversation history never leave your device unless you turn on the LLM Server or web fetch.
+**On-device processing.** All chat inference runs locally on your iPhone, iPad, or Mac using Apple's MLX framework. Your prompts, the model's responses, and your conversation history never leave your device.
 
 **LLM Server (optional, off by default).** While it is on, other apps on your device can send prompts to the loaded model; with Allow Network Access, so can devices on your local network, including through the app's web chat. Requests go directly between your devices, never to us. The server has no password, so allow network access only on networks you trust. Its log stays in memory and is cleared when the app quits. The web chat saves its conversations in the browser that opened it.
 
