@@ -4,8 +4,9 @@ import { IPadFrame, IPhoneFrame, MacBookFrame } from "./DeviceFrames";
 // that device, then the same spec rows for each so they read across as a
 // comparison. "Model budget" is the install list's fit rule in the app,
 // min(0.8 x RAM, RAM - 2) / 1.2 GB of weights (MemoryBudget.maxModelDiskSize),
-// and "Largest model" is the biggest catalogue row under that budget at the
-// top RAM size. Both move when the app's rule or catalogue does.
+// and "Largest model" is the biggest main-list row under that budget at the
+// top RAM size, gated on resident size where the catalog sets one. Both move
+// when the app's rule or catalog does.
 const DEVICES = [
   {
     name: "iPhone",
@@ -13,7 +14,7 @@ const DEVICES = [
     specs: [
       ["RAM", "4-12 GB"],
       ["Model budget", "1.7-8 GB"],
-      ["Largest model", "Gemma 4 E4B", "on a 12 GB device"],
+      ["Largest model", "Bonsai 2.5 27B", "on a 12 GB device"],
     ],
     caption:
       "New chats start in fast mode. At phone decode speeds a reasoning preamble would be most of the wait for a first reply, so thinking is one tap away instead of the default.",
@@ -33,10 +34,10 @@ const DEVICES = [
     specs: [
       ["RAM", "4-16 GB"],
       ["Model budget", "1.7-10.7 GB"],
-      ["Largest model", "Gemma 4 12B", "on a 16 GB device"],
+      ["Largest model", "Bonsai 2.5 27B", "on a 12 GB device"],
     ],
     caption:
-      "The model list is sorted by size and checks every row against the device's RAM. On a 12 GB iPad, Gemma 4 E4B is the largest that fits; Gemma 4 12B and everything above it is greyed out as Not enough RAM.",
+      "The model list is sorted by size and checks every row against the device's RAM. Rows too large for it are greyed out as Not enough RAM.",
     frame: (
       <IPadFrame
         src="/images/home-ipad-models"
@@ -55,7 +56,7 @@ const DEVICES = [
       ["Largest model", "Qwen 3.5 122B-A10B", "on a 128 GB device"],
     ],
     caption:
-      "New chats think by default, since a Mac decodes fast enough to afford it. Every row from Qwen 3.6 27B up needs more memory than any iPhone or iPad has, so those sizes run only on a Mac.",
+      "New chats think by default, since a Mac decodes fast enough to afford it. Every main-list row from Gemma 4 26B A4B up needs more memory than any iPhone or iPad has, so those sizes run only on a Mac.",
     frame: (
       <MacBookFrame
         src="/images/home-mac-chat"
