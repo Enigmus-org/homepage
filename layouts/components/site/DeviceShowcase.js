@@ -29,10 +29,10 @@ const DEVICES = [
   },
   {
     name: "iPad",
-    requires: "M1 or newer",
+    requires: "A14 or M1 or newer",
     specs: [
-      ["RAM", "8-16 GB"],
-      ["Model budget", "5-10.7 GB"],
+      ["RAM", "4-16 GB"],
+      ["Model budget", "1.7-10.7 GB"],
       ["Largest model", "Gemma 4 12B", "on a 16 GB device"],
     ],
     caption:

@@ -69,7 +69,7 @@ The Coding list holds Qwen3.5 9B, Bonsai 2.5 27B, Qwen3.8 27B, Qwen3.6 35B-A3B, 
 
 ## Models by Device Memory
 
-Enigmus runs on any Apple Silicon Mac with macOS 14 Sonoma or later, and on iPhone 13 or newer and iPads with an A14 or M1 chip or later, on iOS 18 or later.
+Enigmus runs on any Apple Silicon Mac with macOS 14 Sonoma or later, and on iPhone 13 or newer and iPads with an A14 or M1 chip or later, on iOS 17.5 or later.
 
 The binding constraint is unified memory: the weights plus the KV cache must fit alongside the OS and other apps, and token throughput then scales with memory bandwidth. Enigmus declares Apple's Increased Memory Limit entitlement, which raises the per-app memory cap on devices that support it. The same limits apply on Mac, iPhone, and iPad:
 
@@ -115,8 +115,8 @@ MLX is Apple's open-source machine learning framework for Apple Silicon. Arrays 
 <summary><strong>What hardware does Enigmus need?</strong></summary>
 
 - **Mac**: Any Mac with Apple Silicon (M1 or newer) on macOS 14 Sonoma or later
-- **iPhone**: iPhone 13 or newer, on iOS 18 or later
-- **iPad**: A14 or later, or M1 or later, on iPadOS 18 or later
+- **iPhone**: iPhone 13 or newer, on iOS 17.5 or later
+- **iPad**: A14 or later, or M1 or later, on iPadOS 17.5 or later
 
 Every supported device runs the bundled Bonsai 2 2B. More memory adds larger models, from Bonsai 2 9B at 6GB and Bonsai 2.5 27B at 12GB up to Qwen3.5 122B-A10B on a 128GB Mac; the table under Models by Device Memory has the full list. The M5+ chips with Neural Accelerators run inference fastest, thanks to dedicated matrix multiplication hardware in the GPU.
 

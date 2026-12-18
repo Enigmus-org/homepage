@@ -41,7 +41,7 @@ const Hero = ({ banner }) => {
             )}
           </div>
           <p className="mt-6 text-[12.5px] text-[var(--text-faint)]">
-            Free. No account. iOS 18+, macOS 14+.
+            Free. No account. iOS 17.5+, macOS 14+.
           </p>
         </div>
         <AppWindow />
