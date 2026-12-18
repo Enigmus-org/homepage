@@ -11,13 +11,13 @@ Marketing copy for the Enigmus iOS app on the App Store.
 
 ## Promotional text
 
-Chat with local LLMs that run entirely on your device. No accounts, no internet required after setup. Requires iPhone 13+, or iPad with A14+ or M1+.
+Chat with local LLMs that run entirely on your device. No accounts, no internet required after setup. Requires iPhone 13+ or iPad with A14 or M1+.
 
 ## Description
 
 Enigmus runs large language models entirely on your device. Conversations never leave your iPhone, iPad, or Mac - no accounts, no servers, no network required after the initial model download.
 
-Hardware requirements: iPhone 13 or newer (A15 Bionic or later), iPad with an A14 or M1 chip or newer, or any Mac with Apple silicon.
+Hardware requirements: iPhone 13 or newer (A15 Bionic or later), iPad with A14 or M1 chip or newer, or any Mac with Apple silicon.
 
 ### Features
 
