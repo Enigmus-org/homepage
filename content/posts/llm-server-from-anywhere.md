@@ -101,6 +101,8 @@ It prints a random `trycloudflare.com` address that lasts until the command stop
 
 With either tunnel, the provider sees every prompt and reply in the clear, the opposite of [what Enigmus is built for](/ai-and-privacy). The key keeps strangers out; it does not hide the conversation from the provider.
 
+[Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) also publishes the Mac at a public https address, and its relays cannot decrypt the traffic. It is in beta, though, and on macOS it needs one of Tailscale's open-source builds, not the App Store app, so it was not tested here.
+
 One switch can break the web chat on Serve and on a tunnel. **Allow other websites (CORS: \*)**, in Access Control, can be turned off only while Allow Network Access is on. Off, it refuses the web chat on any address but `localhost` or a plain-http IP, so through ngrok or Serve every message got a 403 `origin_not_allowed`, while curl still got a 200. It turns back on whenever Allow Network Access or the server goes off, so with Network Access off it stays out of the way.
 
 ## Hide it, dim it, keep the lid open
