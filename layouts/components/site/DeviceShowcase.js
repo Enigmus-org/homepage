@@ -2,19 +2,18 @@ import { IPadFrame, IPhoneFrame, MacBookFrame } from "./DeviceFrames";
 
 // One column per platform, iPhone and iPad sharing one: a screenshot of what
 // differs there, then the same spec rows for each so they read across as a
-// comparison. "Model budget" is the install list's fit rule in the app,
-// min(0.8 x RAM, RAM - 2) / 1.2 GB of weights (MemoryBudget.maxModelDiskSize),
-// and moves when that rule does.
+// comparison. `memory` is one device and a main-list model the app's fit
+// check admits on it (ModelConfiguration.fitsRAM), with the catalog's
+// resident size as `weights`. Check both when the catalog or the fit rule
+// changes.
 const DEVICES = [
   {
     name: "iPhone & iPad",
     requires: "iPhone 13 or newer, iPad A14 or M1 or newer",
-    specs: [
-      ["RAM", "4-16 GB"],
-      ["Model budget", "1.7-10.7 GB"],
-    ],
+    specs: [["RAM", "4-16 GB"]],
+    memory: { ram: 12, device: "12 GB iPad", model: "Bonsai 2.5 27B", weights: 7.15 },
     caption:
-      "New chats start in fast mode: at iPhone and iPad decode speeds a reasoning preamble would be most of the wait for a first reply, so thinking is one tap away. The model list checks every row against the device's RAM and greys out the ones that don't fit as Not enough RAM.",
+      "Bonsai 2.5 27B is Qwen3.8 27B with ternary weights: 7.2 GB in memory, against 18.1 GB for the same model at 4-bit. That is what puts a 27B model on a 12 GB iPad.",
     // iPhone on the left at 80% of the iPad's height, drawn over it; the
     // outline parts the two bezels.
     frame: (
@@ -38,12 +37,10 @@ const DEVICES = [
   {
     name: "Mac",
     requires: "Apple silicon",
-    specs: [
-      ["RAM", "8 GB and up"],
-      ["Model budget", "5 GB and up"],
-    ],
+    specs: [["RAM", "8 GB and up"]],
+    memory: { ram: 24, device: "24 GB Mac", model: "Qwen4 35B-A3B oQ3e", weights: 15.51 },
     caption:
-      "New chats think by default, since a Mac decodes fast enough to afford it. Models whose weights pass 10.7 GB, the largest in the list, fit no iPhone or iPad, so they run only on a Mac.",
+      "A Mac has room for the 4-bit Qwen3.8 27B, and for Qwen4 35B-A3B in mixed 3- to 8-bit weights. Its 12 GB of n-gram tables stay on disk, so the 30.9 GB download holds 15.5 GB in memory, and each token reads 3B of its 35B parameters.",
     frame: (
       <MacBookFrame
         src="/images/home-mac-chat"
@@ -55,6 +52,49 @@ const DEVICES = [
     ),
   },
 ];
+
+// A device's RAM split the way the app's fit rule sees it: the fit rule's
+// ceiling is min(0.8 x RAM, RAM - 2) GB (MemoryBudget.maxModelDiskSize, before
+// its / 1.2), so what is above it goes to the system and what the model's
+// weights leave under it to the KV cache. Rounded to 0.1 GB, with the KV cache
+// taking the remainder so the three add up to the RAM.
+const memorySplit = ({ ram, weights }) => {
+  const round = (n) => Number(n.toFixed(1));
+  const model = round(weights);
+  const system = round(ram - Math.min(0.8 * ram, ram - 2));
+  return [
+    { label: "Model weights", gb: model, color: "bg-[var(--text-faint)]" },
+    { label: "KV cache", gb: round(ram - model - system), color: "bg-brand" },
+    { label: "System", gb: system, color: "bg-[var(--text-faint)] opacity-30" },
+  ];
+};
+
+const gb = (n) => `${n} GB`;
+
+const MemoryBar = ({ memory }) => {
+  const [weights, kv, system] = memorySplit(memory);
+  const width = (part) => ({ width: `${(part.gb / memory.ram) * 100}%` });
+  return (
+    <>
+      <div aria-hidden="true" className="mt-2.5 flex h-1.5 gap-[2px]">
+        <div className={`rounded-[2px] ${weights.color}`} style={width(weights)} />
+        <div className={`rounded-[2px] ${kv.color}`} style={width(kv)} />
+        <div className={`min-w-0 flex-1 rounded-[2px] ${system.color}`} />
+      </div>
+      <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--text-dim)]">
+        {[weights, kv, system].map((part) => (
+          <li key={part.label} className="flex items-center gap-1.5">
+            <span className={`h-1.5 w-1.5 rounded-full ${part.color}`} />
+            {part.label}
+            <span className="font-medium text-[var(--text)]">
+              {gb(part.gb)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+};
 
 const DeviceShowcase = () => (
   <section className="mx-auto max-w-[1200px] px-4 pt-14 md:px-8 md:pt-20">
@@ -71,7 +111,7 @@ const DeviceShowcase = () => (
       </p>
     </div>
     <div className="grid gap-px border-y border-[var(--border)] bg-[var(--border)] lg:grid-cols-2">
-      {DEVICES.map(({ name, requires, specs, caption, frame }) => (
+      {DEVICES.map(({ name, requires, specs, memory, caption, frame }) => (
         <div key={name} className="bg-[var(--bg)] px-4 pb-8 pt-10 md:px-6">
           <div className="mb-8 flex h-[300px] items-end justify-center">
             {frame}
@@ -92,6 +132,13 @@ const DeviceShowcase = () => (
                 <dd className="text-right font-medium">{value}</dd>
               </div>
             ))}
+            <div className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-[var(--border)] pb-3 pt-2">
+              <dt className="text-[var(--text-faint)]">On a {memory.device}</dt>
+              <dd className="text-right font-medium">{memory.model}</dd>
+              <dd className="col-span-2">
+                <MemoryBar memory={memory} />
+              </dd>
+            </div>
           </dl>
           <p className="mt-4 text-[13px] leading-[1.6] text-[var(--text-dim)]">
             {caption}
