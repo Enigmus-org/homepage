@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5BBFFA"/>
+      <stop offset="0.55" stop-color="#1F8FE8"/>
+      <stop offset="1" stop-color="#0B62C4"/>
+    </linearGradient>
+    <radialGradient id="washV" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6D5EF5" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#6D5EF5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="washT" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#14C7C7" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#14C7C7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#03203C" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="110" cy="620" rx="500" ry="310" fill="url(#washV)"/>
+  <ellipse cx="1120" cy="20" rx="430" ry="270" fill="url(#washT)"/>
+
+  <g filter="url(#cardShadow)">
+    <rect x="56" y="56" width="1088" height="518" rx="24" fill="#FFFFFF"/>
+  </g>
+
+  <text x="96" y="116" font-family="Helvetica Neue, Helvetica, Arial" font-size="27" font-weight="700" fill="#0C1220">Seconds to the first word of the answer - Qwen3.8-27B</text>
+  <text x="96" y="148" font-family="Helvetica Neue, Helvetica, Arial" font-size="16" fill="#5A6478">By reasoning_effort setting, thinking time included. Lower is better.</text>
+
+  <!-- Scale: 0-80 s over x 396-1104, 8.85 px a second. -->
+  <g stroke="#E6EBF2" stroke-width="1">
+    <path d="M573 176 V 424"/>
+    <path d="M750 176 V 424"/>
+    <path d="M927 176 V 424"/>
+    <path d="M1104 176 V 424"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial" font-size="16" fill="#0C1220" text-anchor="end">
+    <text x="376" y="228">Deep thinking (xhigh)</text>
+    <text x="376" y="286">Thinking (medium)</text>
+    <text x="376" y="344">Brief thinking (low)</text>
+    <text x="376" y="402">Fast (thinking off)</text>
+  </g>
+
+  <g fill="#0D6FD1">
+    <path d="M396 204 H 973 a4 4 0 0 1 4 4 V 236 a4 4 0 0 1 -4 4 H 396 Z"/>
+    <path d="M396 262 H 540 a4 4 0 0 1 4 4 V 294 a4 4 0 0 1 -4 4 H 396 Z"/>
+    <path d="M396 320 H 496 a4 4 0 0 1 4 4 V 352 a4 4 0 0 1 -4 4 H 396 Z"/>
+    <path d="M396 378 H 430 a4 4 0 0 1 4 4 V 410 a4 4 0 0 1 -4 4 H 396 Z"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial" font-size="20" font-weight="700" fill="#0C1220">
+    <text x="997" y="229">65.7 s</text>
+    <text x="564" y="287">16.7 s</text>
+    <text x="520" y="345">11.7 s</text>
+    <text x="454" y="403">4.3 s</text>
+  </g>
+
+  <path d="M396 424 H 1104" stroke="#D8DFEA" stroke-width="1"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial" font-size="13" fill="#8A93A6" text-anchor="middle">
+    <text x="396" y="446">0</text>
+    <text x="573" y="446">20</text>
+    <text x="750" y="446">40</text>
+    <text x="927" y="446">60</text>
+  </g>
+  <text x="1104" y="446" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial" font-size="13" fill="#8A93A6">seconds</text>
+
+  <text x="96" y="496" font-family="Helvetica Neue, Helvetica, Arial" font-size="15" fill="#46506A">The setting is one sentence in the chat template. At Qwen's default, the first word comes about four</text>
+  <text x="96" y="518" font-family="Helvetica Neue, Helvetica, Arial" font-size="15" fill="#46506A">times later than at medium, and a Mac writes about a third as fast as these servers.</text>
+  <text x="96" y="548" font-family="Helvetica Neue, Helvetica, Arial" font-size="13" fill="#8A93A6">Artificial Analysis, measured on Alibaba's API, read December 22, 2026. Not measured on a Mac.</text>
+</svg>
