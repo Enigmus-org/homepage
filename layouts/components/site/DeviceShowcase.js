@@ -8,7 +8,7 @@ import { IPadFrame, IPhoneFrame, MacBookFrame } from "./DeviceFrames";
 const DEVICES = [
   {
     name: "iPhone & iPad",
-    requires: "iPhone 13 or newer, iPad M1 or newer",
+    requires: "iPhone 13 or newer, iPad A14 or M1 or newer",
     specs: [
       ["RAM", "4-16 GB"],
       ["Model budget", "1.7-10.7 GB"],

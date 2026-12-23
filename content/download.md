@@ -11,8 +11,8 @@ platforms:
     link: https://apps.apple.com/us/app/enigmus/id6771532268
     rel: "noopener noreferrer"
     requirements:
-      - iOS 18 or later
-      - iPhone 13 or newer / iPad with A15 chip or later
+      - iOS 17 or later
+      - iPhone 13 or newer / iPad with A14 or M1 chip or later
       - Metal GPU support required
   - name: Mac
     store: Mac App Store
@@ -20,6 +20,6 @@ platforms:
     rel: "noopener noreferrer"
     requirements:
       - macOS 14 Sonoma or later
-      - Apple Silicon (M1, M2, M3, M4, or M5)
+      - Apple silicon (M1 or later)
       - 8GB RAM minimum (16GB+ recommended)
 ---

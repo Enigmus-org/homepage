@@ -1,6 +1,6 @@
 ---
 title: "Contact Enigmus"
-description: "press, security disclosures, or just to say hi."
+description: "Feedback and suggestions, press, security disclosures, or just to say hi."
 layout: contact
 heading: "Contact"
 heading_accent: "Enigmus"

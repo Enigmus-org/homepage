@@ -1,5 +1,6 @@
 import config from "@config/config.json";
 import dateFormat from "@lib/utils/dateFormat";
+import Image from "next/image";
 import Link from "next/link";
 import { IPhoneFrame } from "./DeviceFrames";
 import PostList, { excerpt } from "./PostList";
@@ -9,8 +10,9 @@ const { blog_folder } = config.settings;
 
 // The newest post as a card over the list, on the nav and hero's blue wash:
 // date, title, the post's opening and its tags, plus the post's `hero_iphone`
-// screenshot in a small iPhone frame when it has one. Posts without one get
-// the same card, text only.
+// screenshot in a small iPhone frame when it has one. Posts without one show
+// their landscape `image` cover instead, hidden on phones where it would be
+// too small to read beside the text.
 const LeadPost = ({ slug, frontmatter: post, content }) => (
   <Link
     href={`/${blog_folder}/${slug}`}
@@ -45,7 +47,7 @@ const LeadPost = ({ slug, frontmatter: post, content }) => (
         Read -&gt;
       </span>
     </span>
-    {post.hero_iphone && (
+    {post.hero_iphone ? (
       <IPhoneFrame
         src={post.hero_iphone}
         height={post.hero_iphone_height}
@@ -54,6 +56,16 @@ const LeadPost = ({ slug, frontmatter: post, content }) => (
         sizes="(min-width: 768px) 96px, 72px"
         className="w-[72px] shrink-0 md:mr-2 md:w-[96px]"
       />
+    ) : (
+      post.image && (
+        <Image
+          src={post.image}
+          width="1200"
+          height="630"
+          alt=""
+          className="hidden h-auto w-[260px] shrink-0 rounded-[10px] border border-[var(--border)] sm:block md:w-[320px]"
+        />
+      )
     )}
   </Link>
 );
