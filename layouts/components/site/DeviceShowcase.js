@@ -15,21 +15,22 @@ const DEVICES = [
     ],
     caption:
       "New chats start in fast mode: at iPhone and iPad decode speeds a reasoning preamble would be most of the wait for a first reply, so thinking is one tap away. The model list checks every row against the device's RAM and greys out the ones that don't fit as Not enough RAM.",
-    // iPhone at 80% of the iPad's height; the outline parts the two bezels.
+    // iPhone on the left at 80% of the iPad's height, drawn over it; the
+    // outline parts the two bezels.
     frame: (
       <div className="flex w-full max-w-[290px] items-end">
-        <IPadFrame
-          src="/images/home-ipad-models"
-          alt="Enigmus on iPad - the model list on a 12 GB device, with Gemma 4 12B and larger rows greyed out as Not enough RAM"
-          sizes="228px"
-          className="!mx-0 w-[78.6%] shrink-0"
-        />
         <IPhoneFrame
           src="/images/home-iphone-chat"
           height={2609}
           alt="Enigmus on iPhone - a chat about Euler's formula, with the Fast chip in the message bar"
           sizes="112px"
-          className="!ml-[-17.4%] !mr-0 w-[38.6%] shrink-0 [&>div]:[outline:3px_solid_var(--bg)]"
+          className="relative z-10 !ml-0 !mr-[-17.4%] w-[38.6%] shrink-0 [&>div]:[outline:3px_solid_var(--bg)]"
+        />
+        <IPadFrame
+          src="/images/home-ipad-models"
+          alt="Enigmus on iPad - the model list on a 12 GB device, with Gemma 4 12B and larger rows greyed out as Not enough RAM"
+          sizes="228px"
+          className="!mx-0 w-[78.6%] shrink-0"
         />
       </div>
     ),
