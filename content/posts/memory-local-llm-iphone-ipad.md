@@ -1,6 +1,7 @@
 ---
 title: "Memory decides: Choosing a local LLM model for iPhone and iPad"
 date: 2026-12-26T12:00:00Z
+description: "Which local LLM to run on each iPhone and iPad, by memory size from 4 to 16 GB: one pick per device, with scores, speeds and how Enigmus checks what fits in RAM."
 image: /images/memory-decides-cover.webp
 image_alt: "Three cards, one per device memory size, each naming the pick for that memory size: 4 GB, Qwen 3.5 2B, for iPhone 13, 13 mini, SE 3 and iPad 10th gen; 6 to 8 GB, Qwen 3.5 4B, for iPhone 14, 15, 16 and iPad Air M1 to M3; 12 to 16 GB, Bonsai 2.5 27B, for iPhone Air, 18 Pro, Duo and iPad Pro M5."
 categories: ["MLX", "Models", "iPhone", "iPad"]
@@ -8,11 +9,11 @@ featured: false
 draft: false
 ---
 
-Enigmus runs language models entirely on the device, so the device's memory decides which models it can run. On a Mac the limit is loose: the model and its conversation may grow until all but 2.5 GB is in use, and macOS can fall back on swap. On an iPhone it is strict. iOS gives every app a memory ceiling and closes an app that goes over it without warning, so a model has to fit under that ceiling with room left for the conversation.
+Enigmus runs large language models (LLMs) entirely on the device, so the device's memory (RAM) decides which models it can run. On a Mac the limit is loose: the model and its conversation may grow until all but 2.5 GB is in use, and macOS can fall back on swap. On an iPhone it is strict. iOS gives every app a memory ceiling and closes an app that goes over it without warning, so a model has to fit under that ceiling with room left for the conversation.
 
 The model list in Enigmus checks this on each device and suggests one download: the largest that fits. At 4, 12 and 16 GB that suggestion is also the model to run. At 6 and 8 GB it is not: Qwen 3.5 4B, a smaller download than the suggested Bonsai 2 9B, scores 6 points higher, answers 47% faster and scores almost twice as high on tool calls, which let a model use a search or a calculator. This post gives one pick per memory size and the numbers behind each.
 
-## The pick for each device
+## The pick for each iPhone and iPad
 
 | Memory | Devices | Pick |
 | :-- | :-- | :-- |
@@ -78,9 +79,34 @@ The model list's suggestion is the right pick at 4, 12 and 16 GB. At 6 and 8 GB 
 
 The fit behind each pick matches the app exactly; the rest is less certain. Scores come from the model makers' cards and speeds from a Mac, so speeds measured on iPhones and iPads, and quality measured inside Enigmus, could move a pick, and this post will change with them. The first number to measure is Bonsai 2.5 27B on a 12 GB iPhone: it is the slowest pick, and the one a phone is most likely to change.
 
+## Questions
+
+### Which model should run on the iPhone 18?
+
+The iPhone 18 Pro and 18 Pro Max have 12 GB, so the pick is Bonsai 2.5 27B for hard questions and Qwen 3.5 9B for quick ones. The base iPhone 18 is not out yet: reports place it in spring 2027, and [most give it 12 GB](https://appleinsider.com/articles/26/01/23/what-to-expect-from-the-spring-2027-iphone-18-a20-12gb-of-ram-and-more), which would make the pick the same. If it ships with 9 GB instead, its model budget is 5.83 GB: Qwen 3.5 9B fits and clears its 9 GB floor, Bonsai 2.5 27B does not, and Qwen 3.5 9B becomes the pick.
+
+### Which model should run on an iPad mini?
+
+It depends on the generation, since each has a different amount of memory. The model name is in Settings > General > About.
+
+- iPad mini (6th gen, A15), 4 GB: Qwen 3.5 2B.
+- iPad mini (A17 Pro), 8 GB: Qwen 3.5 4B.
+- iPad mini (A20 Pro), 12 GB: Bonsai 2.5 27B for hard questions, Qwen 3.5 9B for quick ones.
+
+Earlier iPad mini models have an A12 chip or older, below the A14 that Enigmus needs.
+
 ## Getting it
 
-Enigmus runs on iPhone, iPad and Mac. Bonsai 2 2B comes with the app; every other model downloads from the model list.
+Enigmus runs on iPhone, iPad and Mac. Bonsai 2 2B comes with the app; every other model downloads from the model list, which shows each model's score under its name.
+
+<IPhoneFrame
+  src="/images/memory-decides-model-list"
+  alt="The Enigmus model list on a 12 GB iPhone 17 Pro: RAM 12.00 GB, the bundled Bonsai 2 2B installed with a score of 27.3, and Qwen 3.5 2B, Bonsai 2 4B, Qwen 3.5 4B and Bonsai 2 9B available to install, each with its score and download size"
+  height={2609}
+  dark={true}
+  sizes="(min-width: 768px) 280px, 240px"
+  className="relative mb-10 mt-2 w-[240px] md:w-[280px]"
+/>
 
 [Enigmus on the App Store, for iPhone and iPad](https://apps.apple.com/us/app/enigmus/id6771532268)
 
