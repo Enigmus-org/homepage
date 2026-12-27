@@ -13,7 +13,7 @@ const DEVICES = [
     specs: [
       ["RAM", "4-12 GB"],
       ["Model budget", "1.7-8 GB"],
-      ["Largest model", "Gemma 4 E4B", "on a 12 GB device"],
+      ["Largest model", "Bonsai 2.5 27B", "on a 12 GB device"],
     ],
     caption:
       "New chats start in fast mode. At phone decode speeds a reasoning preamble would be most of the wait for a first reply, so thinking is one tap away instead of the default.",
@@ -21,7 +21,7 @@ const DEVICES = [
       <IPhoneFrame
         src="/images/home-iphone-chat"
         height={2609}
-        alt="Enigmus on iPhone - a chat about Euler's formula, with the Fast chip in the message bar"
+        alt="Enigmus on iPhone - a chat about Euler's formula with the bundled Bonsai 2 2B, and the Fast toggle in the message bar"
         sizes="142px"
         className="w-[142px]"
       />
@@ -33,14 +33,14 @@ const DEVICES = [
     specs: [
       ["RAM", "4-16 GB"],
       ["Model budget", "1.7-10.7 GB"],
-      ["Largest model", "Gemma 4 12B", "on a 16 GB device"],
+      ["Largest model", "Bonsai 2.5 27B", "on a 12 GB device"],
     ],
     caption:
-      "The model list is sorted by size and checks every row against the device's RAM. On a 12 GB iPad, Gemma 4 E4B is the largest that fits; Gemma 4 12B and everything above it is greyed out as Not enough RAM.",
+      "The model list is sorted by size and checks every row against the device's RAM. On a 12 GB iPad, every Main model up to Bonsai 2.5 27B fits, and the largest is marked Most capable download.",
     frame: (
       <IPadFrame
         src="/images/home-ipad-models"
-        alt="Enigmus on iPad - the model list on a 12 GB device, with Gemma 4 12B and larger rows greyed out as Not enough RAM"
+        alt="Enigmus on iPad - the model list on a 12 GB device: the bundled Bonsai 2 2B and six models to install, each with its score, and Bonsai 2.5 27B marked Most capable download"
         sizes="228px"
         className="w-[228px]"
       />
@@ -55,12 +55,12 @@ const DEVICES = [
       ["Largest model", "Qwen 3.5 122B-A10B", "on a 128 GB device"],
     ],
     caption:
-      "New chats think by default, since a Mac decodes fast enough to afford it. Every row from Qwen 3.6 27B up needs more memory than any iPhone or iPad has, so those sizes run only on a Mac.",
+      "New chats think by default, since a Mac decodes fast enough to afford it. Every Main model above Bonsai 2.5 27B, from Gemma 4 26B A4B up, needs more memory than any iPhone or iPad has, so those run only on a Mac.",
     frame: (
       <MacBookFrame
         src="/images/home-mac-chat"
         height={1150}
-        alt="Enigmus on Mac - a chat about Euler's formula, with the Think chip in the message bar"
+        alt="Enigmus on Mac - a chat about Euler's formula with the bundled Bonsai 2 2B, and the Think chip in the message bar"
         sizes="340px"
         className="w-full max-w-[340px]"
       />
