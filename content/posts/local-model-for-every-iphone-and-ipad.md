@@ -1,7 +1,7 @@
 ---
 title: "Memory decides: a local model for every iPhone and iPad"
 date: 2026-12-26T12:00:00Z
-image: /images/which-model-on-which-iphone-and-ipad-cover.webp
+image: /images/memory-decides-cover.webp
 image_alt: "Three cards, one per device memory size, each naming the pick for that memory size: 4 GB, Qwen 3.5 2B, for iPhone 13, 13 mini, SE 3 and iPad 10th gen; 6 to 8 GB, Qwen 3.5 4B, for iPhone 14, 15, 16 and iPad Air M1 to M3; 12 to 16 GB, Bonsai 2.5 27B, for iPhone Air, 18 Pro, Duo and iPad Pro M5."
 categories: ["MLX", "Models", "iPhone", "iPad"]
 featured: false
