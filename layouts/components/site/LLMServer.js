@@ -85,7 +85,7 @@ const USES = [
   {
     title: "Coding agents",
     icon: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 5 3 2-3 2m5 0h4",
-    text: "Tool calling is served on Qwen 3.5 2B and up and on Qwen 3.6, so agents built on the OpenAI chat API, opencode among them, run against a local model. Source code stays on the machine.",
+    text: "Tool calling is served on every Bonsai and Qwen model in the main list, so agents built on the OpenAI chat API, opencode among them, run against a local model. Source code stays on the machine.",
   },
   {
     title: "Browser chat",
@@ -118,7 +118,7 @@ const LLMServer = () => (
       <div className="min-w-0">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="rounded-[6px] border border-[var(--brand-line)] bg-[var(--brand-wash)] px-2 py-0.5 text-[12px] font-medium text-[var(--accent-on-bg)]">
-            New in Enigmus 1.3
+            Since Enigmus 1.3
           </span>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">
             OpenAI-compatible API

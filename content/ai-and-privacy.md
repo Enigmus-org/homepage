@@ -1,5 +1,5 @@
 ---
-title: AI and Privacy concerns
+title: AI and Privacy Concerns
 description: "Understanding privacy risks in AI systems and how on-device processing addresses them."
 heading: AI and
 heading_accent: Privacy
@@ -18,7 +18,7 @@ Certain query types are particularly exposed when processed on remote servers:
 
 1. **Health and medical information**: Symptoms, diagnoses, medication lists, or health-record excerpts pasted into a prompt become part of a provider-side log.
 2. **Financial data**: Statements, credit history, tax documents, and transaction details contain sensitive personal information that outlives the session.
-3. **Personal identifying information (PII)**: Names, addresses, phone numbers, and ID numbers - enough to link an otherwise anonymous account to a person.
+3. **Personally identifiable information (PII)**: Names, addresses, phone numbers, and ID numbers - enough to link an otherwise anonymous account to a person.
 4. **Legal and confidential documents**: Contracts, NDAs, and privileged correspondence; sharing them with a third-party service can itself breach confidentiality obligations.
 5. **Work and business communications**: Internal plans, source code, and client data carry trade-secret and compliance exposure when they transit external infrastructure.
 
@@ -32,7 +32,7 @@ Data protection laws like the GDPR in Europe and the CCPA in the United States c
 
 ## Potential Abuse of User Data by Online LLM Providers
 
-Online LLM providers process vast amounts of queries and conversations, creating significant potential for misuse:
+Online LLM providers process vast numbers of queries and conversations, creating significant potential for misuse:
 
 1. **Training data harvesting**: Conversations may be stored and folded into fine-tuning or preference-tuning datasets without meaningful consent.
 2. **Conversation logging**: Every prompt and response can be logged indefinitely, creating detailed longitudinal records of interests, concerns, and private matters.

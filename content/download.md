@@ -20,6 +20,6 @@ platforms:
     rel: "noopener noreferrer"
     requirements:
       - macOS 14 Sonoma or later
-      - Apple Silicon (M1, M2, M3, M4, or M5)
+      - Apple silicon (M1 or later)
       - 8GB RAM minimum (16GB+ recommended)
 ---

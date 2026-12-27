@@ -88,7 +88,7 @@ To add a new regular page: drop a markdown file in `content/` with title/descrip
 
 Public-facing brand assets live in `public/press/` and are listed (with previews and download links) on [/press-kit](https://enigmus.cc/press-kit).
 
-**Naming convention:** prefix every file with its source dimension in pixels, e.g. `1024-app-icon.png`, `586-lock-mark.svg`. This keeps the file's size obvious in the URL and in `content/press-kit.md` listings.
+**Naming convention:** prefix every file with its source dimension in pixels, e.g. `1024-app-icon.png`, `586-bubble-mark.svg`. This keeps the file's size obvious in the URL and in `content/press-kit.md` listings.
 
 **Adding new assets:**
 1. Drop file in `public/press/` with `{size}-{name}.{ext}`
@@ -96,6 +96,36 @@ Public-facing brand assets live in `public/press/` and are listed (with previews
 3. Commit + push -> Netlify rebuilds -> asset available at `https://enigmus.cc/press/<filename>`
 
 Do not commit Photoshop / Illustrator / Sketch source files (`.psd`, `.ai`, `.sketch`) to `public/press/` - those are private working files and should stay in the `enigmus-assets/` working folder.
+
+## Site Icons
+
+| File | Size | Used by | Drawn from |
+|---|---|---|---|
+| `public/favicon.svg` | vector | browser tabs and bookmarks (`rel="icon"`) | flat redraw, see below |
+| `public/favicon.ico` | 16, 32, 48, 64, 128, 256 | `/favicon.ico`, browsers that skip the SVG | 32 px frame rendered from `favicon.svg`; the others are the app icon (the press PNGs and `favicon-48x48.png`) |
+| `public/favicon-48x48.png` | 48 | `rel="icon" sizes="48x48"`, search results | app icon |
+| `public/apple-touch-icon.png` | 180 | iOS and iPadOS home screen | app icon, opaque and full-bleed, see below |
+| `public/web-app-manifest-192x192.png` | 192 | `site.webmanifest`, `msapplication-TileImage` | app icon |
+| `public/images/enigmus-icon-96.png` | 96 | header and footer logo, shown at 28 px; RSS channel image (`rss_image` in `config/config.json`, as RSS 2.0 caps it at 144 wide) | app icon |
+| `public/press/enigmus-app-icon-512.png` | 512 | press kit, `site.webmanifest`, JSON Feed icon (`logo` in `config/config.json`) | app icon |
+
+Each file holds a different image. A size that already exists in `public/press/` is linked from there, not copied under a second name, so renaming a press file means updating `config/config.json` and `public/site.webmanifest` as well (`git grep` the name).
+
+**`favicon.svg` is a flat redraw, not the app icon.** It is a rounded square with a vertical gradient sampled from `press/enigmus-app-icon-1024.png` and the white mark from `press/586-bubble-mark.svg`; the app icon's highlights, shading and depth are left out. That holds up in a tab or bookmark, 16 to 64 px, but looks flat beside the real icon at larger sizes. Wherever the icon is shown large or stands for the app (press kit, social card, home screen, manifest, feed), use the PNGs cut from the app's `AppIcon` art.
+
+Its three lines sit on the 32 px grid (y 512, 576 and 640, 32 high, in the 1024 viewBox) with wider gaps than in the app icon, so they stay apart in a Retina tab; at 16 px no layout keeps them apart. After editing the SVG, render the ICO's 32 px frame again in a browser, since ImageMagick's built-in SVG renderer drops the gradient.
+
+**`apple-touch-icon.png` is a full-bleed square.** iOS rounds the whole 180x180 image itself, so anything outside the icon's own rounded square (the AppIcon art's off-white canvas, its shadow) shows as a pale rim on the home screen. It is made from the transparent 1024 icon: crop the shape (1024x1016, flush with the top), fill the transparent corners by extending the edge colors outward (layers of the icon downscaled with alpha weighting and scaled back up, coarsest first), then stretch to 180x180:
+
+```bash
+magick public/press/enigmus-app-icon-1024.png -crop 1024x1016+0+0 +repage -write mpr:icon +delete \
+  mpr:icon -resize '1x1!' -alpha off -scale '1024x1016!' \
+  \( mpr:icon -resize '4x4!' -resize '1024x1016!' \) -composite \
+  \( mpr:icon -resize '16x16!' -resize '1024x1016!' \) -composite \
+  \( mpr:icon -resize '64x64!' -resize '1024x1016!' \) -composite \
+  \( mpr:icon -resize '256x256!' -resize '1024x1016!' \) -composite \
+  mpr:icon -composite -resize '180x180!' -alpha off -strip PNG24:public/apple-touch-icon.png
+```
 
 ## Launch Post Screenshots
 
@@ -110,11 +140,12 @@ App screenshots used in the [Enigmus 1.0 launch post](content/posts/enigmus-1-0-
 | [launch-math.webp](public/images/launch-math.webp) | `ios_1_6.png` | Markdown, code, and LaTeX math rendering |
 | [launch-dark-mode.webp](public/images/launch-dark-mode.webp) | `ios_1_7.png` | Dark mode / adaptive layout |
 
-The post hero is [launch-hero.webp](public/images/launch-hero.webp) - the white lock mark ([586-lock-mark-white.png](public/press/586-lock-mark-white.png)) centered on a brand-blue (`#4FB9FC`->`#0872E3`) gradient, generated at 1280x640 with:
+The post hero is [launch-hero.webp](public/images/launch-hero.webp) - the 1.0 icon's white lock mark centered on a brand-blue (`#4FB9FC`->`#0872E3`) gradient, generated at 1280x640 with:
 
 ```bash
+git show 340bdbf:public/press/586-lock-mark-white.png > lock-mark.png
 magick -size 1280x640 -define gradient:angle=135 gradient:'#4FB9FC'-'#0872E3' bg.png
-magick public/press/586-lock-mark-white.png -resize 384x384 lock.png
+magick lock-mark.png -resize 384x384 lock.png
 magick bg.png lock.png -gravity center -composite hero.png
 cwebp -q 88 hero.png -o public/images/launch-hero.webp
 ```

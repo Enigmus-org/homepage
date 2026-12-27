@@ -26,7 +26,7 @@ Three things stand out against the status quo of Core ML on one side and MLX on 
 
 **One generation API over swappable engines.** The Foundation Models framework shipped in OS 26, but OS 27 adds beta protocols - `LanguageModel` and `LanguageModelExecutor` - that let any third-party engine sit behind `LanguageModelSession`, the same API that drives Apple's built-in system model. `coreai-models` ships the reference implementation, and MLX ships its own bridge (`MLXFoundationModels`). An app can adopt `LanguageModelSession` as its only generation surface and choose the backend - Apple's system model, a Core AI `.aimodel`, or an arbitrary MLX checkpoint - behind one protocol, with structured output and tool calling handled by the framework.
 
-## Against mlx-lm directly
+## Against mlx-swift-lm directly
 
 Enigmus's current stack is MLX with mlx-swift-lm on top: the model registry, config decoding, weight loading, and the token loop, pinned to exact revisions. Measured against that, Core AI's trade-offs look like this.
 

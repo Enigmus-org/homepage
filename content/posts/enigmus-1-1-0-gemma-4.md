@@ -2,7 +2,7 @@
 title: "Enigmus 1.1.0: Gemma 4 on-device, and a compact text-only checkpoint"
 date: 2026-07-15T00:00:00Z
 image: /images/gemma4-catalogue-cover.webp
-image_alt: "Enigmus model installer showing the Gemma 4 model catalogue on iPhone"
+image_alt: "Enigmus model installer showing the Gemma 4 model catalog on iPhone"
 hero_iphone: /images/gemma4-catalogue
 hero_iphone_height: 2609
 categories: ["AI", "privacy"]

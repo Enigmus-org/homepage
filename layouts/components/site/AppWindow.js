@@ -25,7 +25,7 @@ const P = {
   check: "M5 12.5l4.5 4.5L19 7.5",
 };
 
-const MODELS = ["Gemma 4 31B-it-OptiQ-4bit", "Qwen 3.6 35B-A3B-4bit"];
+const MODELS = ["Qwen 3.8 27B-OptiQ-4bit", "Bonsai 2.5 27B-2bit"];
 
 // Each message is [from, text, meta]; a reply's meta holds its decode speed
 // and, after reasoning, the thinking time in seconds. A reply's text can be
