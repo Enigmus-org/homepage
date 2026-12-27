@@ -21,13 +21,13 @@ const DEVICES = [
         <IPhoneFrame
           src="/images/home-iphone-chat"
           height={2609}
-          alt="Enigmus on iPhone - a chat about Euler's formula, with the Fast chip in the message bar"
+          alt="Enigmus on iPhone - a chat about Euler's formula with the bundled Bonsai 2 2B, and the Fast toggle in the message bar"
           sizes="90px"
           className="relative z-10 !ml-0 !mr-[-17.4%] w-[38.6%] shrink-0 [&>div]:[outline:3px_solid_var(--bg)]"
         />
         <IPadFrame
           src="/images/home-ipad-models"
-          alt="Enigmus on iPad - the model list on a 12 GB device, with Gemma 4 12B and larger rows greyed out as Not enough RAM"
+          alt="Enigmus on iPad - the model list on a 12 GB device: the bundled Bonsai 2 2B and six models to install, each with its score, and Bonsai 2.5 27B marked Most capable download"
           sizes="182px"
           className="!mx-0 w-[78.6%] shrink-0"
         />
@@ -46,7 +46,7 @@ const DEVICES = [
       <MacBookFrame
         src="/images/home-mac-chat"
         height={1150}
-        alt="Enigmus on Mac - a chat about Euler's formula, with the Think chip in the message bar"
+        alt="Enigmus on Mac - a chat about Euler's formula with the bundled Bonsai 2 2B, and the Think chip in the message bar"
         sizes="393px"
         className="w-full max-w-[393px]"
       />
