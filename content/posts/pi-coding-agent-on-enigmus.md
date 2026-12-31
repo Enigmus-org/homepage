@@ -8,7 +8,7 @@ featured: false
 draft: false
 ---
 
-**Update, Enigmus 1.4:** the LLM Server now keeps the KV cache from the previous request and reuses the part of the prompt that has not changed, so on most turns it reads only what the agent added since its last request. The reading times below are for a prompt read in full, as on the first request after the model loads. A small first request still matters: it takes up the context window, and Enigmus reads it again whenever the cache cannot be reused.
+> **Update, Enigmus 1.4:** the LLM Server now keeps the KV cache from the previous request and reuses the part of the prompt that has not changed, so on most turns it reads only what the agent added since its last request. The reading times below are for a prompt read in full, as on the first request after the model loads. A small first request still matters: it takes up the context window, and Enigmus reads it again whenever the cache cannot be reused.
 
 Enigmus 1.3 adds an LLM Server: a switch in the app that serves the loaded model over an OpenAI-compatible endpoint, with tool calling on the Qwen 3.5 2B, 4B and 9B models. A coding agent needs exactly that: it works through a task by asking the model for a step, carrying it out (reading a file, running a command, editing code) and sending back the result, turn after turn. [Pi](https://pi.dev) is an open-source coding agent for the terminal, with a small core that packages extend.
 
