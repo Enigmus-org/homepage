@@ -1,5 +1,5 @@
 ---
-title: "Enigmus 1.4: a 550 MB built-in model that calls tools"
+title: "Enigmus 1.4: on-device tool calling with Bonsai 2"
 date: 2026-12-31T09:00:00Z
 image: /images/enigmus-1-4-cover.webp
 image_alt: "The Enigmus chat on iPhone with the tools menu open above the input bar: Date and time, Calculator and Web fetch all checked, Think on, and the bundled Bonsai 2 2B model selected"
