@@ -1,6 +1,6 @@
 ---
 title: "Enigmus 1.4: a 550 MB built-in model that calls tools"
-date: 2026-12-21T12:00:00Z
+date: 2026-12-31T09:00:00Z
 image: /images/enigmus-1-4-cover.webp
 image_alt: "The Enigmus chat on iPhone with the tools menu open above the input bar: Date and time, Calculator and Web fetch all checked, Think on, and the bundled Bonsai 2 2B model selected"
 hero_iphone: /images/enigmus-1-4-tools
@@ -66,7 +66,7 @@ A pause keeps the partial file, and resuming asks the server only for the remain
 
 ## Getting it
 
-Enigmus 1.4.0 is the current version for Mac (Apple silicon). iPhone (13 or newer) and iPad (A14, M1 or newer chip) already have Enigmus 1.5, which includes everything above. Both are free updates. What Enigmus stores and sends is in the [privacy policy](/privacy-policy).
+Enigmus 1.4.0 is the current version for Mac (Apple silicon). iPhone (13 or newer) and iPad (A14, M1 or newer chip) already have Enigmus 1.5, which includes everything above. Both are free updates. Which model to download on each iPhone and iPad, by memory size, is in [Memory decides](/posts/memory-local-llm-iphone-ipad). What Enigmus stores and sends is in the [privacy policy](/privacy-policy).
 
 [Enigmus on the App Store, for iPhone and iPad](https://apps.apple.com/us/app/enigmus/id6771532268)
 
