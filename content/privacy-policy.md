@@ -4,7 +4,7 @@ description: "Privacy policy for the Enigmus app and website"
 heading: Privacy Policy
 ---
 
-Effective Date: 2026-12-18
+Effective Date: 2026-12-21
 
 Enigmus ("we", "us", "our") is operated by RevoBolic LLC. This Privacy Policy explains what information the Enigmus app and the enigmus.cc website handle, and what we do - and do not do - with it.
 
@@ -14,9 +14,9 @@ The short version: **Enigmus runs entirely on your device. We do not collect, tr
 
 **On-device processing.** All chat inference runs locally on your iPhone, iPad, or Mac using Apple's MLX framework. Your prompts, the model's responses, and your conversation history never leave your device.
 
-**LLM Server (optional, off by default).** While it is on, other apps on your device can send prompts to the loaded model; with Allow Network Access, so can devices on your local network, including through the app's web chat. Requests go directly between your devices, never to us. The server has no password, so allow network access only on networks you trust. Its log stays in memory and is cleared when the app quits. The web chat saves its conversations in the browser that opened it.
+**LLM Server (optional, off by default).** While it is on, other apps on your device can send prompts to the loaded model; with Allow Network Access, so can devices on your local network, including through the app's web chat. Requests go directly between your devices, never to us. It can require an API key, kept in your device's Keychain and never sent to us, and it can refuse requests from other websites; allow network access only on networks you trust all the same. Its log stays in memory and is cleared when the app quits. The web chat saves its conversations in the browser that opened it.
 
-**Web fetch (optional, off by default).** While it is on, a model can fetch web pages; each website receives a standard request from your device, including your IP address and the page address the model chose.
+**Web fetch (optional, off by default).** While it is on, a model can fetch web pages; each website receives a standard request from your device, including your IP address and the page address the model chose. If a page cannot be read, the app asks the Internet Archive (archive.org) for a saved copy, so the Internet Archive also receives the page address and your IP address.
 
 **No accounts.** Enigmus does not require sign-up, sign-in, or any personal information to use.
 
@@ -25,7 +25,7 @@ The short version: **Enigmus runs entirely on your device. We do not collect, tr
 **Local storage on your device.** The app stores the following on your device only:
 
 - Conversation history (chat threads and messages), via Apple's SwiftData
-- App preferences (theme, tint color, font, haptics), via UserDefaults
+- App preferences (haptics, chat and tool settings), via UserDefaults
 - Downloaded language models, in the app's Application Support directory (excluded from iCloud backup)
 - MetricKit diagnostics (when and how the app last closed), never sent to us
 
